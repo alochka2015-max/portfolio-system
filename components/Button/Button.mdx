@@ -1,0 +1,47 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as ButtonStories from "./Button.stories";
+
+<Meta of={ButtonStories} />
+
+# Button
+
+Головна кнопка дії в системі: «Email me», «Projects», «Send». Колір, радіус і розмір тексту беруться тільки з токенів. Кнопка може бути посиланням, якщо передати `href`.
+
+<Canvas of={ButtonStories.Playground} />
+
+<Controls of={ButtonStories.Playground} />
+
+## Параметри
+
+- `variant`: `primary` або `secondary`. За замовчуванням `primary`.
+- `disabled`: `true` або `false`. За замовчуванням `false`.
+- `disabledReason`: текст пояснення, чому кнопка вимкнена. За замовчуванням немає.
+- `href`: адреса. Якщо вказана, кнопка стає посиланням. За замовчуванням немає.
+- `children`: текст кнопки. Обов'язковий.
+
+## Варіанти і стани
+
+- **primary**: заливка `accent`, текст `canvas`. Наведення міняє заливку на `ink`.
+- **secondary**: фон `canvas`, межа `ink-muted`, текст `ink`. Наведення міняє фон на `surface`.
+- **focus**: при навігації клавішею Tab з'являється видимий контур `ink`. Прибирати його не можна.
+- **disabled**: робиться через `aria-disabled`, а не через атрибут `disabled`, тому кнопка лишається доступною з клавіатури. Вигляд: фон `surface`, текст `ink-muted`. Пояснення, чому кнопка вимкнена, показується під нею й підключене через `aria-describedby`.
+
+## Токени
+
+`accent`, `canvas`, `ink`, `ink-muted`, `surface`, `rounded-control`, `text-button`. Відступи: `px-6` і `py-3`, `gap-2`.
+
+## Коли використовувати
+
+Для головної дії на екрані (`primary`) і другорядної (`secondary`). На одному екрані одна `primary`-кнопка. Для навігації між сторінками, яка не є дією, краще звичайне посилання.
+
+## Як брати в код
+
+```tsx
+import { Button } from "@/components/Button/Button";
+
+<Button href="mailto:alochka2015@gmail.com">Email me</Button>
+
+<Button variant="secondary" href="#projects">Projects</Button>
+
+<Button disabled disabledReason="Fill in the form first">Send</Button>
+```
