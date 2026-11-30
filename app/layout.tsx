@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { bebas, manrope, manropeCyrillic, oswald } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -8,8 +9,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="en" className={`${bebas.variable} ${oswald.variable} ${manrope.variable} ${manropeCyrillic.variable}`}>
+      <body className="bg-canvas font-sans text-body text-ink">{children}</body>
     </html>
   );
 }
