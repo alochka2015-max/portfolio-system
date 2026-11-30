@@ -1,0 +1,52 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as NavigationStories from "./Navigation.stories";
+
+<Meta of={NavigationStories} />
+
+# Navigation
+
+Головна навігація сайту: Home, Projects, About, Contact. На широкому екрані пункти йдуть в один рядок. На вузькому екрані показується кнопка «Menu», яка відкриває меню поверх контенту. Закрити меню можна клавішею Escape, повторним натисканням кнопки або вибором пункту.
+
+<Canvas of={NavigationStories.Playground} />
+
+<Controls of={NavigationStories.Playground} />
+
+Щоб побачити вузьку версію, увімкни Viewport у панелі інструментів Storybook і вибери мобільний екран.
+
+## Параметри
+
+- `items`: список пунктів, кожен із `label` (текст) і `href` (адреса). Обов'язковий.
+- `currentHref`: адреса поточної сторінки. Її пункт стає активним. Обов'язковий.
+- `menuLabel`: текст кнопки на вузькому екрані. За замовчуванням «Menu».
+- `ariaLabel`: назва навігації для скрінрідерів. За замовчуванням «Main».
+
+## Варіанти і стани
+
+- **default**: текст `ink` на фоні `canvas`.
+- **hover**: фон пункту стає `surface`.
+- **focus**: при навігації клавішею Tab навколо пункту з'являється видимий контур `ink`.
+- **active**: пункт поточної сторінки має заливку `accent` і текст `canvas`, а в розмітці `aria-current="page"`.
+- **вузький екран**: кнопка «Menu» з `aria-expanded`. Відкрите меню лежить поверх контенту, а Escape закриває його й повертає фокус на кнопку.
+
+## Токени
+
+`canvas`, `surface`, `line`, `accent`, `ink`, `ink-muted`, `rounded-control`, `text-button`. Відступи: `px-4`, `py-2`, `p-4`, `gap-2`.
+
+## Коли використовувати
+
+Одна навігація в шапці кожної сторінки. Сторінки кейсів у меню не додаємо, вони відкриваються зі сторінки Projects.
+
+## Як брати в код
+
+```tsx
+import { Navigation } from "@/components/Navigation/Navigation";
+
+const items = [
+  { label: "Home", href: "/" },
+  { label: "Projects", href: "/projects" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
+];
+
+<Navigation items={items} currentHref="/projects" />
+```
