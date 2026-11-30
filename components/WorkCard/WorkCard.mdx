@@ -1,0 +1,54 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as WorkCardStories from "./WorkCard.stories";
+
+<Meta of={WorkCardStories} />
+
+# WorkCard
+
+Картка одного проєкту в портфоліо: обкладинка, тип проєкту, статус, назва, одне речення про концепцію і рядок переходу до кейсу. Уся картка є одним посиланням.
+
+<Canvas of={WorkCardStories.Playground} />
+
+<Controls of={WorkCardStories.Playground} />
+
+## Параметри
+
+- `image`: обкладинка проєкту (імпортований файл із теки `assets`). Обов'язковий.
+- `imageAlt`: опис обкладинки для скрінрідерів. Обов'язковий.
+- `kind`: тип проєкту, наприклад «Website» або «Mobile app». Обов'язковий.
+- `badge`: статус, «Concept» або «Study project». Обов'язковий.
+- `title`: назва проєкту. Обов'язковий.
+- `text`: одне речення про концепцію. Обов'язковий.
+- `href`: адреса сторінки кейсу. Обов'язковий.
+- `linkLabel`: текст рядка переходу. За замовчуванням «View case →».
+
+## Варіанти і стани
+
+- **default**: фон `surface`, рамка `line`, обкладинка з пропорцією `aspect-cover`.
+- **hover**: рамка стає `ink`.
+- **focus**: при навігації клавішею Tab навколо картки з'являється видимий контур `ink`.
+
+## Токени
+
+`surface`, `line`, `ink`, `ink-muted`, `highlight`, `rounded-card`, `rounded-control`, `aspect-cover`, `font-display`, `text-heading`, `text-body`, `text-button`, `text-caption`. Відступи: `p-4`, `gap-3`, `gap-4`, `px-3`, `py-2`.
+
+## Коли використовувати
+
+У списку проєктів на головній сторінці й на сторінці Projects. Для окремої дії всередині картки краще кнопка, але тоді картка не може бути посиланням цілком.
+
+## Як брати в код
+
+```tsx
+import { WorkCard } from "@/components/WorkCard/WorkCard";
+import cover from "@/assets/work-mathur-gastrobar.png";
+
+<WorkCard
+  image={cover}
+  imageAlt="Mathur Gastrobar website"
+  kind="Website"
+  badge="Study project"
+  title="MATHUR GASTROBAR"
+  text="A gastrobar website with expressive visual storytelling."
+  href="/projects/mathur-gastrobar"
+/>
+```
