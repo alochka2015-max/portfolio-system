@@ -1,0 +1,74 @@
+import { Meta, ColorPalette, ColorItem, Unstyled } from "@storybook/addon-docs/blocks";
+
+<Meta title="Foundations/Tokens" />
+
+# Tokens
+
+Design tokens of the portfolio system. Values live only in the `@theme` block of `app/globals.css`; components use the token names.
+
+## Colors
+
+<ColorPalette>
+  <ColorItem title="canvas" subtitle="page background" colors={{ canvas: "var(--color-canvas)" }} />
+  <ColorItem title="surface" subtitle="cards and fields" colors={{ surface: "var(--color-surface)" }} />
+  <ColorItem title="line" subtitle="decorative lines and card borders" colors={{ line: "var(--color-line)" }} />
+  <ColorItem title="accent" subtitle="primary accent" colors={{ accent: "var(--color-accent)" }} />
+  <ColorItem title="highlight" subtitle="warm accent for tabs and badges" colors={{ highlight: "var(--color-highlight)" }} />
+  <ColorItem title="ink" subtitle="main text" colors={{ ink: "var(--color-ink)" }} />
+  <ColorItem title="ink-muted" subtitle="secondary text and field borders" colors={{ "ink-muted": "var(--color-ink-muted)" }} />
+  <ColorItem title="danger" subtitle="errors" colors={{ danger: "var(--color-danger)" }} />
+</ColorPalette>
+
+## Fonts
+
+<Unstyled>
+  <div className="flex flex-col gap-4">
+    <div className="font-display text-heading">font-display: ALLA KULYKOVA / АЛЛА КУЛИКОВА</div>
+    <div className="font-sans text-body">font-sans: I design user-friendly and visually distinctive interfaces. Я проєктую зручні інтерфейси.</div>
+  </div>
+</Unstyled>
+
+## Text sizes
+
+<Unstyled>
+  <div className="flex flex-col gap-4">
+    <div className="font-display text-display">display</div>
+    <div className="font-display text-heading">heading</div>
+    <div className="font-sans text-lead">lead: the quick brown fox jumps over the lazy dog</div>
+    <div className="font-sans text-body">body: the quick brown fox jumps over the lazy dog</div>
+    <div className="font-sans text-button uppercase">button</div>
+    <div className="font-sans text-caption uppercase text-ink-muted">caption</div>
+  </div>
+</Unstyled>
+
+## Radii
+
+<Unstyled>
+  <div className="grid grid-cols-3 gap-6 items-center">
+    <div className="rounded-control bg-surface border border-ink-muted px-6 py-3 text-center text-button">rounded-control</div>
+    <div className="rounded-card bg-surface border border-line p-8 text-center text-caption">rounded-card</div>
+  </div>
+</Unstyled>
+
+## Aspect ratios
+
+<Unstyled>
+  <div className="grid grid-cols-3 gap-6 items-start">
+    <div className="aspect-portrait bg-surface border border-line flex items-center justify-center text-caption">aspect-portrait</div>
+    <div className="aspect-cover bg-surface border border-line flex items-center justify-center text-caption">aspect-cover</div>
+  </div>
+</Unstyled>
+
+## Spacing
+
+Five steps: 8, 12, 16, 24 and 32 px, written as the numbers 2, 3, 4, 6, 8 in classes (`p-2`, `gap-4`).
+
+<Unstyled>
+  <div className="flex flex-col gap-3">
+    <div className="flex items-center gap-4"><div className="w-2 h-4 bg-accent" /><div className="text-caption">2</div></div>
+    <div className="flex items-center gap-4"><div className="w-3 h-4 bg-accent" /><div className="text-caption">3</div></div>
+    <div className="flex items-center gap-4"><div className="w-4 h-4 bg-accent" /><div className="text-caption">4</div></div>
+    <div className="flex items-center gap-4"><div className="w-6 h-4 bg-accent" /><div className="text-caption">6</div></div>
+    <div className="flex items-center gap-4"><div className="w-8 h-4 bg-accent" /><div className="text-caption">8</div></div>
+  </div>
+</Unstyled>
