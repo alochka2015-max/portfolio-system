@@ -41,7 +41,7 @@ export default function Home() {
               <h1 className="px-8 text-center font-display text-heading uppercase lg:text-display xl:absolute xl:inset-x-0 xl:top-1/6 xl:whitespace-nowrap">
                 Alla Kulykova
               </h1>
-              <div className="flex flex-col items-start gap-6 px-8 xl:absolute xl:top-5/11 xl:left-8 xl:z-20 xl:w-1/4 xl:pr-0">
+              <div className="flex flex-col items-start gap-6 pl-8 max-xl:pr-8 xl:absolute xl:top-5/11 xl:left-8 xl:z-20 xl:w-1/4">
                 <p>
                   I design user-friendly and visually distinctive interfaces for businesses and
                   product teams — easy to use and easy to recognise.
@@ -53,13 +53,13 @@ export default function Home() {
                   </Button>
                 </div>
               </div>
-              <dl className="flex flex-col gap-2 px-8 xl:absolute xl:top-5/11 xl:left-3/4 xl:z-20 xl:px-0">
+              <dl className="flex flex-col gap-2 max-xl:px-8 xl:absolute xl:top-5/11 xl:left-3/4 xl:z-20">
                 <dt className="text-caption uppercase text-ink-muted">Based in</dt>
                 <dd className="font-display text-heading uppercase">Spain</dd>
                 <dt className="text-caption uppercase text-ink-muted">Languages</dt>
                 <dd className="font-display text-heading uppercase">EN · UA · ES</dd>
               </dl>
-              <div className="self-end px-8 xl:absolute xl:right-4 xl:bottom-8 xl:z-20 xl:px-0">
+              <div className="self-end max-xl:px-8 xl:absolute xl:right-4 xl:bottom-8 xl:z-20">
                 <Stamp>Open to junior roles</Stamp>
               </div>
               <div className="relative aspect-portrait w-full xl:absolute xl:top-1/3 xl:left-1/2 xl:z-10 xl:h-3/4 xl:w-auto xl:-translate-x-1/2">
