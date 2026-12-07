@@ -26,7 +26,7 @@ const meta = {
   },
   decorators: [
     (Story) => (
-      <div className="max-w-md">
+      <div className="grid grid-cols-1 md:grid-cols-3">
         <Story />
       </div>
     ),

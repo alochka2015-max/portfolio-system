@@ -56,6 +56,7 @@ export function Button({
     <a
       href={disabled ? undefined : href}
       role={disabled ? "link" : undefined}
+      tabIndex={disabled ? 0 : undefined}
       aria-disabled={disabled || undefined}
       aria-describedby={describedBy}
       className={classes}
