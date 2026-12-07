@@ -65,7 +65,7 @@
 - Група `Tools`: наліпки `Figma` (`Design & prototyping`) і `AI tools` (`Ideas & speed`).
 - Нотатка (є лише в десктопному макеті): `Always learning`, `Every project in this portfolio is a step in learning UX/UI — from structure to final screens.`
 
-Груп дві. Нижче 1280 одна колонка. Розкладка від 1280: див. «Відкриті питання».
+Груп дві. Нижче 1280 одна колонка. Від 1280 дві колонки: `Skills` ліворуч, `Tools` праворуч.
 
 ## Contact
 
@@ -126,7 +126,3 @@ LinkedIn і Behance. На 375 усе одне під одним, від 768 в �
 
 - `Navigation`: вкладки з 1024 замість 768, ім'я поруч із кнопкою меню, зовнішнє посилання в новій вкладці.
 - `Button`: з `href` має передавати `target` і `rel`.
-
-## Відкриті питання
-
-- **Skills від 1280.** Груп дві, а правило було задане для трьох. У макеті дві колонки: `Skills` ліворуч, `Tools` праворуч.
