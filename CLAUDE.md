@@ -129,4 +129,5 @@
 ## Посилання
 
 - План сайту: `docs/plan.html`
+- Опис головної сторінки: `docs/homepage.md`
 - Storybook: https://portfolio-system-kappa.vercel.app/storybook/
