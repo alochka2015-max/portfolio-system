@@ -8,7 +8,7 @@ type SheetProps = {
   children: ReactNode;
 };
 
-const rings = Array.from({ length: 24 }, (_, index) => index);
+const rings = Array.from({ length: 28 }, (_, index) => index);
 
 /**
  * Notebook sheet: squared paper with a margin line, a second sheet behind it
@@ -16,16 +16,16 @@ const rings = Array.from({ length: 24 }, (_, index) => index);
  */
 export function Sheet({ children }: SheetProps) {
   return (
-    <div className="relative pt-8">
-      <div className="relative">
+    <div className="relative flex h-full flex-col pt-8">
+      <div className="relative flex-1">
         <div aria-hidden="true" className="absolute inset-0 rotate-1 rounded-card bg-line" />
-        <div className="paper-grid relative overflow-hidden rounded-card border border-line bg-canvas">
-          <div aria-hidden="true" className="absolute inset-y-0 left-6 w-px bg-margin" />
-          <div className="relative">{children}</div>
+        <div className="paper-grid relative h-full overflow-hidden rounded-card border border-line bg-canvas">
+          <div aria-hidden="true" className="absolute inset-y-0 left-8 w-px bg-margin" />
+          <div className="relative h-full">{children}</div>
         </div>
         <div aria-hidden="true" className="absolute inset-x-8 -top-8 flex justify-between">
           {rings.map((index) => (
-            <Image key={index} src={ring} alt="" className={index < 10 ? "" : "hidden lg:block"} />
+            <Image key={index} src={ring} alt="" className={`h-auto w-6 ${index < 10 ? "" : "hidden lg:block"}`} />
           ))}
         </div>
       </div>

@@ -1,0 +1,40 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as Stories from "./LanguageSwitcher.stories";
+
+<Meta of={Stories} />
+
+# LanguageSwitcher
+
+Перемикач мови EN, UA, ES у верхньому лівому куті аркуша. Перекладів поки немає, тому натискання нічого не змінює.
+
+<Canvas of={Stories.Playground} />
+
+<Controls of={Stories.Playground} />
+
+## Параметри
+
+- `current`: активна мова, `en`, `ua` або `es`. За замовчуванням `en`.
+
+## Варіанти і стани
+
+- **default**: текст `ink-muted`.
+- **active**: текст `ink`, у розмітці `aria-current="true"`.
+- **hover**: фон `surface`, текст `ink`.
+- **focus**: при навігації клавішею Tab видимий контур `ink`.
+- **disabled**: немає.
+
+## Токени
+
+`ink`, `ink-muted`, `surface`, `rounded-control`, `text-caption`. Відступи: `p-2`. Між мовами крапка `ink-muted`.
+
+## Коли використовувати
+
+Один раз на сторінці, на першому аркуші. Не використовуй для інших перемикачів.
+
+## Як брати в код
+
+```tsx
+import { LanguageSwitcher } from "@/components/LanguageSwitcher/LanguageSwitcher";
+
+<LanguageSwitcher current="en" />
+```

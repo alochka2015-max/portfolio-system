@@ -4,7 +4,7 @@ import { Stamp } from "./Stamp";
 const meta = {
   title: "Components/Stamp",
   component: Stamp,
-  args: { children: "Open to projects and roles" },
+  args: { children: "Open to junior roles" },
   argTypes: { children: { control: "text" } },
 } satisfies Meta<typeof Stamp>;
 

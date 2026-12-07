@@ -10,7 +10,7 @@ type StampProps = {
 /** Round stamp with a dashed ring for a short status. It is not a button. */
 export function Stamp({ children }: StampProps) {
   return (
-    <p className="relative flex size-stamp -rotate-12 items-center justify-center rounded-control bg-stamp p-4 text-center text-caption uppercase text-canvas">
+    <p className="relative flex size-stamp -rotate-12 items-center justify-center rounded-control bg-stamp p-2 text-center text-caption uppercase text-canvas">
       <span aria-hidden="true" className="absolute inset-2">
         <Image src={dashes} alt="" fill sizes="132px" />
       </span>
