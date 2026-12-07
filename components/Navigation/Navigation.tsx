@@ -63,7 +63,7 @@ export function Navigation({
       </button>
       <ul
         id={listId}
-        className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full z-10 flex-col gap-2 border-b border-line bg-canvas p-4 md:static md:flex md:flex-row md:border-0 md:p-0`}
+        className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full z-10 flex-col gap-2 border-line bg-canvas max-md:border-b max-md:p-4 md:static md:flex md:flex-row`}
       >
         {items.map((item) => {
           const current = item.href === currentHref;
