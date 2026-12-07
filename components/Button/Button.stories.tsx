@@ -9,11 +9,15 @@ const meta = {
     disabled: { control: "boolean" },
     disabledReason: { control: "text" },
     children: { control: "text" },
+    href: { control: "text" },
+    external: { control: "boolean" },
   },
   args: {
     children: "Email me",
     variant: "primary",
     disabled: false,
+    href: "",
+    external: false,
     disabledReason: "Available when the form is filled in",
   },
 } satisfies Meta<typeof Button>;

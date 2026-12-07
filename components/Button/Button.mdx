@@ -17,6 +17,7 @@ import * as ButtonStories from "./Button.stories";
 - `disabled`: `true` або `false`. За замовчуванням `false`.
 - `disabledReason`: текст пояснення, чому кнопка вимкнена. За замовчуванням немає.
 - `href`: адреса. Якщо вказана, кнопка стає посиланням. За замовчуванням немає.
+- `external`: `true` для посилання на інший сайт, воно відкривається в новій вкладці з `rel="noopener noreferrer"`. Працює лише з `href`. За замовчуванням `false`.
 - `children`: текст кнопки. Обов'язковий.
 
 ## Варіанти і стани
@@ -41,7 +42,7 @@ import { Button } from "@/components/Button/Button";
 
 <Button href="mailto:alochka2015@gmail.com">Email me</Button>
 
-<Button variant="secondary" href="#projects">Projects</Button>
+<Button variant="secondary" href="https://www.behance.net/alla-kulykova" external>Projects</Button>
 
 <Button disabled disabledReason="Fill in the form first">Send</Button>
 ```

@@ -96,7 +96,7 @@
 ### Button
 
 - Шлях: `components/Button/Button.tsx`
-- Стани: `primary`, `secondary`, hover, focus, disabled (`aria-disabled` і пояснення `disabledReason`). З `href` стає посиланням.
+- Стани: `primary`, `secondary`, hover, focus, disabled (`aria-disabled` і пояснення `disabledReason`). З `href` стає посиланням, з `external` відкривається в новій вкладці.
 - Коли: дія на екрані. Одна `primary` на екран, `secondary` для другорядної дії.
 
 ### LanguageSwitcher
@@ -108,7 +108,7 @@
 ### Navigation
 
 - Шлях: `components/Navigation/Navigation.tsx`
-- Стани: варіанти `bar` і `tabs`; default, hover, focus, active (`aria-current="page"`); на вузькому екрані меню відкрите або закрите (кнопка «Menu», Escape).
+- Стани: варіанти `bar` і `tabs`; default, hover, focus, active (`aria-current="page"`); на вузькому екрані (`tabs` нижче 1024, `bar` нижче 768) ім'я та меню відкрите або закрите (кнопка «Menu», Escape). Пункт із `external` відкривається в новій вкладці. Для якорів активний пункт змінюється під час прокручування.
 - Коли: одна головна навігація на сторінці. Сторінки кейсів у меню не додаються.
 
 ### Pill

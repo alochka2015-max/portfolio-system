@@ -12,6 +12,8 @@ type ButtonProps = {
   disabledReason?: string;
   /** When set, the button renders as a link (for example `mailto:` or an in-page anchor). */
   href?: string;
+  /** For a link to another site: opens it in a new tab. Works only with `href`. */
+  external?: boolean;
   children: ReactNode;
 } & Omit<ComponentPropsWithoutRef<"button">, "disabled" | "children">;
 
@@ -35,6 +37,7 @@ export function Button({
   disabled = false,
   disabledReason,
   href,
+  external = false,
   children,
   className,
   onClick,
@@ -55,6 +58,8 @@ export function Button({
   const control = href ? (
     <a
       href={disabled ? undefined : href}
+      target={external ? "_blank" : undefined}
+      rel={external ? "noopener noreferrer" : undefined}
       role={disabled ? "link" : undefined}
       tabIndex={disabled ? 0 : undefined}
       aria-disabled={disabled || undefined}

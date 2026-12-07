@@ -90,6 +90,13 @@
   }
 }
 
+/* Below `lg` the menu bar is stuck on top, so anchors and focus stop under it. */
+@media (width < 64rem) {
+  html {
+    scroll-padding-top: calc(var(--spacing) * 8 + var(--spacing) * 8);
+  }
+}
+
 /* Squared paper of the notebook sheet: one cell is the largest spacing step. */
 @utility paper-grid {
   background-image:
