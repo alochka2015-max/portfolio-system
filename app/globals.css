@@ -54,9 +54,40 @@
   --spacing-tab-height: 118px;
   --spacing-stamp: 132px;
 
+  /* Page layout: maximum width of the page (the desktop frame in Figma) */
+  --container-page: 1440px;
+
   /* Image aspect ratios */
   --aspect-portrait: 1 / 1;
   --aspect-cover: 3 / 2;
+}
+
+/*
+ * Page layout: space between sections, for the page level only.
+ * Not `inline`, so the utility reads the variable and the value can change with the width.
+ */
+@theme {
+  --spacing-section: 32px;
+}
+
+@layer theme {
+  @media (width >= 48rem) {
+    :root {
+      --spacing-section: 64px;
+    }
+  }
+
+  @media (width >= 64rem) {
+    :root {
+      --spacing-section: 96px;
+    }
+  }
+
+  @media (width >= 80rem) {
+    :root {
+      --spacing-section: 140px;
+    }
+  }
 }
 
 /* Squared paper of the notebook sheet: one cell is the largest spacing step. */
