@@ -34,9 +34,10 @@ export function Hero() {
               fetchPriority="high"
               className="object-cover"
             />
-          </div>
-          <div className="flex justify-center px-8 text-center lg:hidden">
-            <Pill>Open to junior roles</Pill>
+            {/* Below `lg` the stamp lies over the right edge of the photo. */}
+            <div className="absolute right-2 bottom-8 lg:hidden">
+              <Stamp>Open to junior roles</Stamp>
+            </div>
           </div>
           <div className="flex flex-col items-start gap-6 pl-8 max-xl:pr-8 xl:absolute xl:top-5/11 xl:left-8 xl:z-20 xl:w-1/4">
             <p>
