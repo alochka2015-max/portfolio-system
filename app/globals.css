@@ -15,6 +15,9 @@
   --color-ink: #1f1615;
   --color-ink-muted: #6f5f5c;
   --color-danger: #b3261e;
+  --color-rose: #d9b8b1;
+  --color-margin: #e6b9b0;
+  --color-stamp: #eb5200;
 
   /* Fonts */
   --font-display: var(--font-bebas), var(--font-oswald), sans-serif;
@@ -48,7 +51,26 @@
   --radius-control: 999px;
   --radius-card: 20px;
 
+  /* Fixed sizes of notebook elements */
+  --spacing-tab: 96px;
+  --spacing-tab-active: 124px;
+  --spacing-tab-height: 118px;
+  --spacing-stamp: 132px;
+
   /* Image aspect ratios */
   --aspect-portrait: 1 / 1;
   --aspect-cover: 3 / 2;
+}
+
+/* Squared paper of the notebook sheet: one cell is the largest spacing step. */
+@utility paper-grid {
+  background-image:
+    linear-gradient(to right, var(--color-surface) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-surface) 1px, transparent 1px);
+  background-size: calc(var(--spacing) * 8) calc(var(--spacing) * 8);
+}
+
+/* Vertical label of a notebook tab. */
+@utility writing-vertical {
+  writing-mode: vertical-rl;
 }

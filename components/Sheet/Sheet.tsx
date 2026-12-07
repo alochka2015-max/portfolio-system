@@ -1,0 +1,34 @@
+import Image from "next/image";
+import type { ReactNode } from "react";
+
+import ring from "../../assets/spiral-ring.svg";
+
+type SheetProps = {
+  /** Content written on the sheet. */
+  children: ReactNode;
+};
+
+const rings = Array.from({ length: 24 }, (_, index) => index);
+
+/**
+ * Notebook sheet: squared paper with a margin line, a second sheet behind it
+ * and a spiral binding on top.
+ */
+export function Sheet({ children }: SheetProps) {
+  return (
+    <div className="relative pt-8">
+      <div className="relative">
+        <div aria-hidden="true" className="absolute inset-0 rotate-1 rounded-card bg-line" />
+        <div className="paper-grid relative overflow-hidden rounded-card border border-line bg-canvas">
+          <div aria-hidden="true" className="absolute inset-y-0 left-6 w-px bg-margin" />
+          <div className="relative">{children}</div>
+        </div>
+        <div aria-hidden="true" className="absolute inset-x-8 -top-8 flex justify-between">
+          {rings.map((index) => (
+            <Image key={index} src={ring} alt="" className={index < 10 ? "" : "hidden lg:block"} />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}

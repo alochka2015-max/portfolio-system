@@ -1,0 +1,38 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Sheet.stories";
+
+<Meta of={Stories} />
+
+# Sheet
+
+Аркуш блокнота: клітинка, лінія поля, другий аркуш позаду й спіраль зверху. Основа екрана.
+
+<Canvas of={Stories.Playground} />
+
+<Controls of={Stories.Playground} />
+
+## Параметри
+
+- `children`: вміст аркуша. Обовʼязковий.
+
+## Варіанти і стани
+
+Один вигляд. На вузькому екрані кілець спіралі менше. Інтерактивних станів немає.
+
+## Токени
+
+`canvas`, `surface`, `line`, `margin`, `rounded-card`, утиліта `paper-grid`.
+
+## Коли використовувати
+
+Для великих секцій сторінки. Для карток проєктів бери WorkCard.
+
+## Як брати в код
+
+```tsx
+import { Sheet } from "@/components/Sheet/Sheet";
+
+<Sheet>
+  <h1>Alla Kulykova</h1>
+</Sheet>
+```

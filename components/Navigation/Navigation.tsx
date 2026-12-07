@@ -14,6 +14,8 @@ type NavigationProps = {
   currentHref: string;
   /** Text of the menu button on narrow screens. */
   menuLabel?: string;
+  /** `bar` is a row of items, `tabs` is a column of coloured notebook tabs on wide screens. */
+  variant?: "bar" | "tabs";
   /** Accessible name of the navigation landmark. */
   ariaLabel?: string;
 };
@@ -21,6 +23,17 @@ type NavigationProps = {
 const link =
   "block rounded-control px-4 py-2 text-button uppercase transition-colors " +
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
+
+// Tab colours repeat in this order.
+const tabColors = [
+  "md:bg-accent md:text-canvas",
+  "md:bg-highlight md:text-ink",
+  "md:bg-rose md:text-ink",
+  "md:bg-ink md:text-canvas",
+];
+
+const tab =
+  "md:flex md:h-tab-height md:items-center md:justify-center md:rounded-l-none md:rounded-r-card md:hover:underline";
 
 /**
  * Main navigation of the site.
@@ -32,6 +45,7 @@ export function Navigation({
   currentHref,
   menuLabel = "Menu",
   ariaLabel = "Main",
+  variant = "bar",
 }: NavigationProps) {
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -50,7 +64,7 @@ export function Navigation({
   }, [open]);
 
   return (
-    <nav aria-label={ariaLabel} className="relative bg-canvas">
+    <nav aria-label={ariaLabel} className={`relative ${variant === "tabs" ? "" : "bg-canvas"}`}>
       <button
         ref={toggleRef}
         type="button"
@@ -63,9 +77,9 @@ export function Navigation({
       </button>
       <ul
         id={listId}
-        className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full z-10 flex-col gap-2 border-line bg-canvas max-md:border-b max-md:p-4 md:static md:flex md:flex-row`}
+        className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full z-10 flex-col gap-2 border-line bg-canvas max-md:border-b max-md:p-4 md:static md:flex ${variant === "tabs" ? "md:flex-col md:bg-transparent" : "md:flex-row"}`}
       >
-        {items.map((item) => {
+        {items.map((item, index) => {
           const current = item.href === currentHref;
           return (
             <li key={item.href}>
@@ -73,9 +87,13 @@ export function Navigation({
                 href={item.href}
                 aria-current={current ? "page" : undefined}
                 onClick={() => setOpen(false)}
-                className={`${link} ${current ? "bg-accent text-canvas" : "text-ink hover:bg-surface"}`}
+                className={`${link} ${current ? "bg-accent text-canvas" : "text-ink hover:bg-surface"}${
+                  variant === "tabs"
+                    ? ` ${tab} ${tabColors[index % tabColors.length]} ${current ? "md:w-tab-active" : "md:w-tab"}`
+                    : ""
+                }`}
               >
-                {item.label}
+                <span className={variant === "tabs" ? "md:writing-vertical" : undefined}>{item.label}</span>
               </a>
             </li>
           );

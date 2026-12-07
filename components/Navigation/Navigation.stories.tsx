@@ -13,6 +13,7 @@ const meta = {
   component: Navigation,
   argTypes: {
     currentHref: { control: "select", options: items.map((item) => item.href) },
+    variant: { control: "select", options: ["bar", "tabs"] },
     menuLabel: { control: "text" },
     ariaLabel: { control: "text" },
     items: { control: false },
@@ -20,6 +21,7 @@ const meta = {
   args: {
     items,
     currentHref: "/projects",
+    variant: "bar",
     menuLabel: "Menu",
     ariaLabel: "Main",
   },

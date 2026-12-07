@@ -1,0 +1,36 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Stamp.stories";
+
+<Meta of={Stories} />
+
+# Stamp
+
+Кругла печатка з пунктирним колом для короткого статусу.
+
+<Canvas of={Stories.Playground} />
+
+<Controls of={Stories.Playground} />
+
+## Параметри
+
+- `children`: три–пʼять слів. Обовʼязковий.
+
+## Варіанти і стани
+
+Один вигляд. Це не кнопка, тому hover, focus і disabled немає.
+
+## Токени
+
+`stamp`, `canvas`, `size-stamp`, `rounded-control`, `text-caption`.
+
+## Коли використовувати
+
+Не більше однієї на екран. Для довгого тексту не годиться.
+
+## Як брати в код
+
+```tsx
+import { Stamp } from "@/components/Stamp/Stamp";
+
+<Stamp>Open to projects and roles</Stamp>
+```

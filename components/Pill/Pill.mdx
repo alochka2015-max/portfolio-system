@@ -1,0 +1,36 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Pill.stories";
+
+<Meta of={Stories} />
+
+# Pill
+
+Трохи нахилена плашка з коротким підписом, наприклад роллю.
+
+<Canvas of={Stories.Playground} />
+
+<Controls of={Stories.Playground} />
+
+## Параметри
+
+- `children`: текст. Обовʼязковий.
+
+## Варіанти і стани
+
+Один вигляд. Це не кнопка, тому hover, focus і disabled немає.
+
+## Токени
+
+`accent`, `canvas`, `ink`, `rounded-control`, `text-button`.
+
+## Коли використовувати
+
+Для одного акцентного підпису на екрані. Для дії бери Button.
+
+## Як брати в код
+
+```tsx
+import { Pill } from "@/components/Pill/Pill";
+
+<Pill>UX/UI Designer</Pill>
+```

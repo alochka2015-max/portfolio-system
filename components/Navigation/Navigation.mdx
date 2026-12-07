@@ -17,11 +17,13 @@ import * as NavigationStories from "./Navigation.stories";
 
 - `items`: список пунктів, кожен із `label` (текст) і `href` (адреса). Обов'язковий.
 - `currentHref`: адреса поточної сторінки. Її пункт стає активним. Обов'язковий.
+- `variant`: `bar` (рядок) або `tabs` (кольорові вкладки блокнота стовпчиком на широкому екрані). За замовчуванням `bar`.
 - `menuLabel`: текст кнопки на вузькому екрані. За замовчуванням «Menu».
 - `ariaLabel`: назва навігації для скрінрідерів. За замовчуванням «Main».
 
 ## Варіанти і стани
 
+- **tabs**: вкладки по черзі `accent`, `highlight`, `rose`, `ink`; активна ширша; наведення підкреслює напис.
 - **default**: текст `ink` на фоні `canvas`.
 - **hover**: фон пункту стає `surface`.
 - **focus**: при навігації клавішею Tab навколо пункту з'являється видимий контур `ink`.
@@ -30,7 +32,7 @@ import * as NavigationStories from "./Navigation.stories";
 
 ## Токени
 
-`canvas`, `surface`, `line`, `accent`, `ink`, `ink-muted`, `rounded-control`, `text-button`. Відступи: `px-4`, `py-2`, `p-4`, `gap-2`.
+`canvas`, `surface`, `line`, `accent`, `ink`, `ink-muted`, `highlight`, `rose`, `rounded-card`, `w-tab`, `w-tab-active`, `h-tab-height`, `rounded-control`, `text-button`. Відступи: `px-4`, `py-2`, `p-4`, `gap-2`.
 
 ## Коли використовувати
 

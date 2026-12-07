@@ -18,11 +18,12 @@ Storybook показує токени й компоненти дизайн-си�
 
 Цей розділ описує токени саме цього проєкту. Якщо назви тут не збігаються з `@theme`, правдою вважай `@theme` і скажи студенту, що розділ треба оновити.
 
-- Кольори: `canvas` (фон сторінки), `surface` (картки й поля), `line` (декоративні лінії й рамки карток), `accent`, `highlight` (теплий акцент для вкладок і плашок), `ink` (основний текст), `ink-muted` (приглушений текст і межа поля), `danger` (помилка). Класи: `bg-canvas`, `bg-surface`, `border-line`, `bg-accent`, `bg-highlight`, `text-ink`, `text-ink-muted`, `text-danger`, `border-danger`.
+- Кольори: `canvas` (фон сторінки), `surface` (картки й поля), `line` (декоративні лінії й рамки карток), `accent`, `highlight` (теплий акцент для вкладок і плашок), `ink` (основний текст), `ink-muted` (приглушений текст і межа поля), `danger` (помилка), `rose` (третя вкладка), `margin` (лінія поля аркуша), `stamp` (печатка). Класи: `bg-canvas`, `bg-surface`, `border-line`, `bg-accent`, `bg-highlight`, `text-ink`, `text-ink-muted`, `text-danger`, `border-danger`.
 - Межа поля форми й кнопки без заливки: `ink-muted` (контраст не менше 3:1), не `line`.
 - Шрифти: `font-display` (Bebas Neue, для кирилиці Oswald) і `font-sans` (Manrope). Файли лежать у `app/fonts`, підключені через `app/fonts.ts`.
 - Радіуси: `rounded-control` (кнопки, поля), `rounded-card` (картки).
 - Розміри тексту: `text-caption`, `text-body`, `text-button`, `text-lead`, `text-heading`, `text-display`. Висота рядка, трекінг і жирність задані парами в `@theme` (`--text-*--line-height`, `--text-*--letter-spacing`, `--text-*--font-weight`).
+- Фіксовані розміри: `w-tab`, `w-tab-active`, `h-tab-height`, `size-stamp`.
 - Пропорції картинок: `aspect-portrait` (фото) і `aspect-cover` (обкладинка картки).
 - Відступи: тільки 8, 12, 16, 24, 32 px, тобто числа 2, 3, 4, 6, 8 у класах (`p-2`, `gap-4`).
 
