@@ -28,7 +28,7 @@ const link =
 const tabColors = [
   "md:bg-accent md:text-canvas",
   "md:bg-highlight md:text-ink",
-  "md:bg-rose md:text-ink",
+  "md:bg-line md:text-ink",
   "md:bg-ink md:text-canvas",
 ];
 

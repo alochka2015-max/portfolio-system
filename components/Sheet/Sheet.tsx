@@ -20,7 +20,7 @@ export function Sheet({ children }: SheetProps) {
       <div className="relative flex-1">
         <div aria-hidden="true" className="absolute inset-0 rotate-1 rounded-card bg-line" />
         <div className="paper-grid relative h-full overflow-hidden rounded-card border border-line bg-canvas">
-          <div aria-hidden="true" className="absolute inset-y-0 left-8 w-px bg-margin" />
+          <div aria-hidden="true" className="absolute inset-y-0 left-8 w-px bg-line" />
           <div className="relative h-full">{children}</div>
         </div>
         <div aria-hidden="true" className="absolute inset-x-8 -top-8 flex justify-between">

@@ -15,9 +15,6 @@
   --color-ink: #1f1615;
   --color-ink-muted: #6f5f5c;
   --color-danger: #b3261e;
-  --color-rose: #d9b8b1;
-  --color-margin: #e6b9b0;
-  --color-stamp: #eb5200;
 
   /* Fonts */
   --font-display: var(--font-bebas), var(--font-oswald), sans-serif;
