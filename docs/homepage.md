@@ -41,19 +41,23 @@
 
 ## About
 
-Тексти з Figma:
+Тексти зі скриншота зразка:
 
 - Підпис: `02 My path`
-- Заголовок: `It all started with a notebook` (слово notebook кольором `accent`)
-- Абзац: `I got into design after moving to Spain. While learning Spanish, I wanted to create a workbook for myself — and designing it turned out to be the part I loved most. That's why this portfolio is a notebook too.`
+- Заголовок: `How I got into design`
+- Абзац про курс GoIT і міні-курс AI Web Designer. **Чернетка:** сам текст абзацу ще не надано, чернетка складена лише з фактів на сертифікатах.
 - Позначка: `All projects here are study and concept work.`
 
-Картки-нотатки:
+Картки (скан, підпис, посилання):
 
-1. Зошит: `Cuaderno de Español`, `Vol. 1 · My own workbook`, рядки `hola — hello`, `libro — book`, `cuaderno — notebook`, `diseño — design`.
-2. Нотатка: `Today`, `I design interfaces for web and mobile — from user scenarios to adaptive layouts.`
+1. `GoIT · UX/UI Design · 15.04.2026`, скан `public/certificates/goit-ux-ui.webp`.
+2. `AI Web Designer · Mini-course`, скан `public/certificates/ai-web-designer.webp`.
 
-Від 1024 текст ліворуч, картки праворуч. Нижче 1024 текст, під ним картки одна під одною, наліпки сховано.
+- Скан показується через `next/image` з alt-текстом.
+- Посилання `View certificate` відкриває сам скан у новій вкладці з `rel="noopener noreferrer"`.
+- Картки з межею `line`, без тіней.
+
+Від 1024 текст ліворуч, картки праворуч. Нижче 1024 текст, під ним картки одна під одною.
 
 ## Skills & tools
 
@@ -122,7 +126,7 @@ LinkedIn і Behance. На 375 усе одне під одним, від 768 в �
 - У дизайн-системі, з історіями й документацією: поле, багаторядкове поле, зведення помилок.
 - У `components/sections/`: картка-нотатка, наліпки, футер.
 - Нових кольорів, тіней і значень у квадратних дужках немає.
-- Тіні з Figma (зошит, нотатка «Today», наліпки `Figma` та `AI tools`) не переносимо.
+- Тіні з Figma (наліпки `Figma` та `AI tools`) не переносимо.
 
 ## Зміни в наявних компонентах
 
