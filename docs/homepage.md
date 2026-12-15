@@ -115,7 +115,11 @@
 
 ## Footer
 
-LinkedIn і Behance. На 375 усе одне під одним, від 768 в один рядок.
+Тексти з Figma: `© 2026 Alla Kulykova`, `LinkedIn`, `Behance`, `Back to top ↑`. Пошти у футері немає.
+
+- LinkedIn і Behance відкриваються в новій вкладці з `rel="noopener noreferrer"`.
+- «Back to top ↑» веде на `#home`.
+- На 375 усе одне під одним, від 768 в один рядок: копірайт ліворуч, посилання посередині, «Back to top» праворуч.
 
 ## Відстані між секціями
 
