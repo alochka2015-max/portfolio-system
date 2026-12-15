@@ -20,7 +20,7 @@ const meta = {
     label: "Your name",
     hint: "How should I address you?",
     error: "",
-    errorPrefix: "Помилка:",
+    errorPrefix: "Error:",
     multiline: false,
     rows: 5,
     autoComplete: "name",

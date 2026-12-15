@@ -28,7 +28,7 @@ export function Field({
   label,
   hint,
   error,
-  errorPrefix = "Помилка:",
+  errorPrefix = "Error:",
   multiline = false,
   rows = 5,
   id,

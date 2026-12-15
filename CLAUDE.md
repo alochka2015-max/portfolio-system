@@ -102,7 +102,7 @@
 ### Field
 
 - Шлях: `components/Field/Field.tsx`
-- Стани: default, focus, error (межа й текст `danger`, іконка, `aria-invalid`, `aria-describedby`, приховане «Помилка:»); мітка над полем, підказка під ним замінюється помилкою; `multiline` для повідомлення без обрізання тексту; `autoComplete`, власний `id`.
+- Стани: default, focus, error (межа й текст `danger`, іконка, `aria-invalid`, `aria-describedby`, приховане «Error:»); мітка над полем, підказка під ним замінюється помилкою; `multiline` для повідомлення без обрізання тексту; `autoComplete`, власний `id`.
 - Коли: поле форми заявки.
 
 ### LanguageSwitcher
