@@ -1,0 +1,49 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as FieldStories from "./Field.stories";
+
+<Meta of={FieldStories} />
+
+# Field
+
+Поле форми заявки: мітка, саме поле, підказка або помилка. Однорядкове або багаторядкове (для повідомлення). Колір, радіус і розмір тексту беруться тільки з токенів.
+
+<Canvas of={FieldStories.Playground} />
+
+<Controls of={FieldStories.Playground} />
+
+## Параметри
+
+- `label`: текст мітки над полем, пов'язаний з полем через `htmlFor`. Обов'язковий.
+- `hint`: підказка під полем. Видна, поки немає помилки.
+- `error`: текст помилки. Коли він є, замінює підказку, а поле стає невалідним.
+- `errorPrefix`: приховане для ока слово перед помилкою для скрінрідера. За замовчуванням «Помилка:».
+- `multiline`: `true` для кількох рядків. За замовчуванням `false`.
+- `rows`: кількість видимих рядків багаторядкового поля. За замовчуванням 5.
+- `autoComplete`: підказка браузеру для автозаповнення (`name`, `email`, `off`).
+- `id`: власний id поля. Потрібен для посилань зі зведення помилок. Без нього створюється сам.
+- Решта атрибутів (`name`, `type`, `value`, `required`, `disabled`) передаються в поле. `maxLength` не підтримується: текст не обрізається на ліміті.
+
+## Стани
+
+- **default**: фон `surface`, межа `ink-muted`.
+- **focus**: видимий контур `ink`. Прибирати його не можна.
+- **error**: межа `danger`, текст помилки `danger` разом з іконкою, щоб колір не був єдиним сигналом. На полі `aria-invalid="true"` і `aria-describedby` на текст помилки. Скрінрідер читає «Помилка:» перед текстом.
+- **multiline**: радіус `rounded-card`, висота міняється вручну (`resize-y`). Довгий текст не обрізається.
+
+## Токени
+
+`surface`, `ink`, `ink-muted`, `danger`, `rounded-control`, `rounded-card`, `text-body`, `text-caption`. Відступи: `px-6`, `py-3`, `gap-2`.
+
+## Коли використовувати
+
+У формі заявки: ім'я, email, повідомлення. Одне поле на одне значення.
+
+## Як брати в код
+
+```tsx
+import { Field } from "@/components/Field/Field";
+
+<Field label="Email" type="email" autoComplete="email" hint="For my reply" />
+
+<Field label="Message" multiline rows={6} error="Write a message" id="message" />
+```

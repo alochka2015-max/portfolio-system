@@ -99,6 +99,12 @@
 - Стани: `primary`, `secondary`, hover, focus, disabled (`aria-disabled` і пояснення `disabledReason`). З `href` стає посиланням, з `external` відкривається в новій вкладці.
 - Коли: дія на екрані. Одна `primary` на екран, `secondary` для другорядної дії.
 
+### Field
+
+- Шлях: `components/Field/Field.tsx`
+- Стани: default, focus, error (межа й текст `danger`, іконка, `aria-invalid`, `aria-describedby`, приховане «Помилка:»); мітка над полем, підказка під ним замінюється помилкою; `multiline` для повідомлення без обрізання тексту; `autoComplete`, власний `id`.
+- Коли: поле форми заявки.
+
 ### LanguageSwitcher
 
 - Шлях: `components/LanguageSwitcher/LanguageSwitcher.tsx`
