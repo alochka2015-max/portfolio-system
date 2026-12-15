@@ -45,7 +45,7 @@
 
 - Підпис: `02 My path`
 - Заголовок: `How I got into design`
-- Абзац про курс GoIT і міні-курс AI Web Designer. **Чернетка:** сам текст абзацу ще не надано, чернетка складена лише з фактів на сертифікатах.
+- Абзац: `I got into design after moving to Spain. In April 2026 I completed the UX/UI Design course at GoIT: 292 hours of web design, mobile app design and service design. I also finished the AI Web Designer mini-course on AI tools for web development.`
 - Позначка: `All projects here are study and concept work.`
 
 Картки (скан, підпис, посилання):

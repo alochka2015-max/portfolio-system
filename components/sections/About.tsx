@@ -15,10 +15,10 @@ export function About() {
               <h2 id="about-title" className="font-display text-heading uppercase">
                 How I got into design
               </h2>
-              {/* DRAFT: the paragraph is built only from the facts on the certificates. */}
               <p>
-                I got into design through the UX/UI Design course at GoIT. Then I completed the AI Web
-                Designer mini-course to learn up-to-date AI tools for web development.
+                I got into design after moving to Spain. In April 2026 I completed the UX/UI Design course
+                at GoIT: 292 hours of web design, mobile app design and service design. I also finished the
+                AI Web Designer mini-course on AI tools for web development.
               </p>
               <p className="flex items-center gap-3 text-button">
                 <span aria-hidden="true" className="size-2 shrink-0 rounded-control bg-highlight" />
