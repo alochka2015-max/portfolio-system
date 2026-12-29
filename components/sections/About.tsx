@@ -3,12 +3,15 @@
 import { Sheet } from "@/components/Sheet/Sheet";
 import { useLang } from "@/lib/i18n";
 
+import { SectionTabs } from "./SectionTabs";
+
 import { CertificateCard } from "./CertificateCard";
 
 export function About() {
   const { t } = useLang();
   return (
-    <section id="about" data-intro-group="about" aria-labelledby="about-title">
+    <section id="about" data-intro-group="about" aria-labelledby="about-title" className="relative">
+      <SectionTabs section="about" />
       <Sheet>
         <div className="py-8 pr-4 pl-8 lg:pr-8">
           <div className="flex flex-col gap-8 pl-3 lg:grid lg:grid-cols-2 lg:items-center">

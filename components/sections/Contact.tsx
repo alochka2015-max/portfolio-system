@@ -4,6 +4,8 @@ import { Button } from "@/components/Button/Button";
 import { Sheet } from "@/components/Sheet/Sheet";
 import { useLang } from "@/lib/i18n";
 
+import { SectionTabs } from "./SectionTabs";
+
 import { ContactForm } from "./ContactForm";
 import { behanceUrl, linkedinUrl } from "./links";
 
@@ -18,7 +20,8 @@ const contacts = [
 export function Contact() {
   const { t } = useLang();
   return (
-    <section id="contact" data-intro-group="contact" aria-labelledby="contact-title">
+    <section id="contact" data-intro-group="contact" aria-labelledby="contact-title" className="relative">
+      <SectionTabs section="contact" />
       <Sheet>
         <div className="p-8">
           <div className="flex flex-col gap-8 px-3 lg:grid lg:grid-cols-2 lg:items-start">

@@ -6,6 +6,8 @@ import { Button } from "@/components/Button/Button";
 import { Sheet } from "@/components/Sheet/Sheet";
 import { WorkCard } from "@/components/WorkCard/WorkCard";
 import { useLang } from "@/lib/i18n";
+
+import { SectionTabs } from "./SectionTabs";
 import aurum from "@/assets/work-aurum.png";
 import bookMood from "@/assets/work-book-mood.png";
 import mathur from "@/assets/work-mathur-gastrobar.png";
@@ -95,7 +97,8 @@ export function Projects() {
   };
 
   return (
-    <section id="projects" data-intro-group="projects" aria-labelledby="projects-title">
+    <section id="projects" data-intro-group="projects" aria-labelledby="projects-title" className="relative">
+      <SectionTabs section="projects" />
       <Sheet>
         <div className="py-8 pr-4 pl-8 lg:pr-8">
           <div className="flex flex-col gap-8 pl-3">

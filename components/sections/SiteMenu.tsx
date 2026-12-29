@@ -4,7 +4,7 @@ import { Navigation } from "@/components/Navigation/Navigation";
 import { useLang } from "@/lib/i18n";
 
 /** The main menu of the page, in the chosen language. */
-export function SiteMenu() {
+export function SiteMenu({ ariaLabel }: { ariaLabel?: string }) {
   const { t } = useLang();
   const items = [
     { label: t("tab.home"), href: "#home" },
@@ -19,6 +19,7 @@ export function SiteMenu() {
       variant="tabs"
       name={`${t("name.1")} ${t("name.2")}`}
       menuLabel={t("nav.menu")}
+      ariaLabel={ariaLabel}
     />
   );
 }

@@ -10,13 +10,16 @@ import { Sheet } from "@/components/Sheet/Sheet";
 import { Stamp } from "@/components/Stamp/Stamp";
 import { useLang } from "@/lib/i18n";
 
+import { SectionTabs } from "./SectionTabs";
+
 export function Hero() {
   const { lang, setLang, t } = useLang();
   // From `xl` the hero is one screen high and its parts are placed on the sheet
   // in the same proportions as in the Figma frame. The negative margin cancels
   // the page padding, so the section is exactly as high as the screen.
   return (
-    <section id="home" data-intro-group="hero" className="xl:-my-8 xl:h-screen xl:py-8">
+    <section id="home" data-intro-group="hero" className="relative xl:-my-8 xl:h-screen xl:py-8">
+      <SectionTabs section="home" />
       <Sheet>
         {/* Below `xl` the parts form a column in this order. */}
         <div className="flex flex-col gap-6 py-8 xl:h-full">

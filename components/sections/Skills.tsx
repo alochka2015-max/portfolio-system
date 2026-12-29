@@ -3,6 +3,8 @@
 import { Sheet } from "@/components/Sheet/Sheet";
 import { useLang } from "@/lib/i18n";
 
+import { SectionTabs } from "./SectionTabs";
+
 import { Note } from "./Note";
 
 const skills = ["skill.1", "skill.2", "skill.3", "skill.4", "skill.5", "skill.6", "skill.7"];
@@ -21,7 +23,8 @@ const tools = [
 export function Skills() {
   const { t } = useLang();
   return (
-    <section id="skills" data-intro-group="skills" aria-labelledby="skills-title">
+    <section id="skills" data-intro-group="skills" aria-labelledby="skills-title" className="relative">
+      <SectionTabs section="skills" />
       <Sheet>
         <div className="py-8 pr-4 pl-8 lg:pr-8">
           <div className="flex flex-col gap-8 pl-3">
