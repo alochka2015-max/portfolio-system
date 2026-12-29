@@ -1,5 +1,8 @@
+"use client";
+
 import { Button } from "@/components/Button/Button";
 import { Sheet } from "@/components/Sheet/Sheet";
+import { useLang } from "@/lib/i18n";
 
 import { ContactForm } from "./ContactForm";
 import { behanceUrl, linkedinUrl } from "./links";
@@ -13,29 +16,30 @@ const contacts = [
 ];
 
 export function Contact() {
+  const { t } = useLang();
   return (
     <section id="contact" aria-labelledby="contact-title">
       <Sheet>
         <div className="p-8">
           <div className="flex flex-col gap-8 px-3 lg:grid lg:grid-cols-2 lg:items-start">
             <div className="flex flex-col items-start gap-6">
-              <p className="rounded-control border border-ink px-4 py-2 text-caption uppercase">05 Contact</p>
+              <p className="rounded-control border border-ink px-4 py-2 text-caption uppercase">05 {t("contact.eyebrow")}</p>
               <h2 id="contact-title" className="font-display text-heading uppercase">
-                Write to me
+                {t("contact.write")}
               </h2>
-              <p>Open to UX/UI roles and freelance projects. Email is the fastest way to reach me.</p>
+              <p>{t("contact.text")}</p>
               <div className="flex flex-wrap gap-3">
                 <Button href="/cv/Alla_Kulykova_UIUX_CV.pdf" external>
-                  Download CV · EN
+                  {t("contact.cvEn")}
                 </Button>
                 <Button variant="secondary" href="/cv/Alla_Kulykova_UIUX_CV_ES.pdf" external>
-                  CV · ES
+                  {t("contact.cvEs")}
                 </Button>
               </div>
               <div className="relative w-full -rotate-1 rounded-card border border-ink-muted/30 bg-surface p-4">
-                <p className="text-caption uppercase text-ink-muted">Spain · 2026</p>
-                <p className="pt-2 text-caption uppercase">To: Alla Kulykova</p>
-                <h3 className="pt-3 font-display text-heading uppercase">Say hello</h3>
+                <p className="text-caption uppercase text-ink-muted">{t("card.postmark").replace("\n", " · ")}</p>
+                <p className="pt-2 text-caption uppercase">{t("card.to")}</p>
+                <h3 className="pt-3 font-display text-heading uppercase">{t("card.hello")}</h3>
                 <ul className="flex flex-col gap-3 pt-3">
                   {contacts.map((contact) => (
                     <li key={contact.label}>

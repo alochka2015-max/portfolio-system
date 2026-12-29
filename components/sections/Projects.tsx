@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Button } from "@/components/Button/Button";
 import { Sheet } from "@/components/Sheet/Sheet";
 import { WorkCard } from "@/components/WorkCard/WorkCard";
+import { useLang } from "@/lib/i18n";
 import aurum from "@/assets/work-aurum.png";
 import bookMood from "@/assets/work-book-mood.png";
 import mathur from "@/assets/work-mathur-gastrobar.png";
@@ -16,66 +17,67 @@ import { behanceUrl } from "./links";
 type Filter = "all" | "web" | "mobile" | "research";
 
 const filters: { id: Filter; label: string }[] = [
-  { id: "all", label: "All" },
-  { id: "web", label: "Web" },
-  { id: "mobile", label: "Mobile" },
-  { id: "research", label: "UX research" },
+  { id: "all", label: "filter.all2" },
+  { id: "web", label: "filter.web2" },
+  { id: "mobile", label: "filter.mobile2" },
+  { id: "research", label: "filter.ux2" },
 ];
 
 const projects = [
   {
     title: "Never lose your receipt",
-    kind: "Mobile app",
-    badge: "Concept",
+    kind: "kind.app",
+    badge: "badge.concept",
     image: receipt,
     imageAlt: "Never Lose Your Receipt app screens",
-    text: "A mobile assistant that keeps receipts in one place, tracks return and warranty terms, and reminds you before they expire.",
+    text: "p1.text",
     href: "https://www.behance.net/gallery/257982835/Never-Lose-a-Receipt-Mobile-App-UXUI-Case-Study",
     tags: ["mobile"],
   },
   {
     title: "Mathur Gastrobar",
-    kind: "Website",
-    badge: "Study project",
+    kind: "kind.web",
+    badge: "badge.study",
     image: mathur,
     imageAlt: "Mathur Gastrobar website",
-    text: "A gastrobar website with expressive visual storytelling — typography, page composition and a strong visual hierarchy.",
+    text: "p2.text",
     href: "https://www.behance.net/gallery/258110297/Madhur-Gastrobar-Restaurant-Website-Design",
     tags: ["web"],
   },
   {
     title: "Olga",
-    kind: "Website",
-    badge: "Study project",
+    kind: "kind.web",
+    badge: "badge.study",
     image: olga,
     imageAlt: "Olga website",
-    text: "A website built on one visual concept across every page, with a consistent UI system and adaptive layouts.",
+    text: "p3.text",
     href: "https://www.behance.net/gallery/258003953/OLGA-Website-for-a-Hair-Stylist",
     tags: ["web"],
   },
   {
     title: "Aurum",
-    kind: "Website",
-    badge: "Study project",
+    kind: "kind.web",
+    badge: "badge.study",
     image: aurum,
     imageAlt: "Aurum dental clinic website",
-    text: "A premium website and brand identity for a dental implant clinic — a clear page structure and a calm, trustworthy visual system.",
+    text: "p4.text",
     href: "https://www.behance.net/gallery/257937079/AURUM-Dental-Clinic-Website-Branding",
     tags: ["web"],
   },
   {
     title: "Book Mood",
-    kind: "Mobile app",
-    badge: "UX research + UI",
+    kind: "kind.app",
+    badge: "badge.research",
     image: bookMood,
     imageAlt: "Book Mood reading app screens",
-    text: "A social reading app with book clubs, shared deadlines and gentle motivation — from persona and competitor analysis to user flow and UI.",
+    text: "p5.text",
     href: "https://www.behance.net/gallery/258314857/BOOK-MOOD-Social-Reading-App-UXUI-Case-Study",
     tags: ["mobile", "research"],
   },
 ];
 
 export function Projects() {
+  const { t } = useLang();
   const [active, setActive] = useState<Filter>("all");
   const shown = projects.filter((project) => active === "all" || project.tags.includes(active));
 
@@ -86,16 +88,13 @@ export function Projects() {
           <div className="flex flex-col gap-8 pl-3">
             <div className="flex flex-col items-start gap-6">
               <p className="rounded-control border border-ink px-4 py-2 text-caption uppercase">
-                03 Selected projects
+                03 {t("proj.eyebrow")}
               </p>
               <h2 id="projects-title" className="font-display text-heading uppercase">
-                Selected projects ({projects.length})
+                {t("proj.title")} ({projects.length})
               </h2>
-              <p className="text-lead">
-                Five projects — two mobile apps and three websites. Each opens a short case: concept,
-                research or goal, key decisions and final screens.
-              </p>
-              <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-3">
+              <p className="text-lead">{t("proj.lead")}</p>
+              <div role="group" aria-label={t("filter.group")} className="flex flex-wrap gap-3">
                 {filters.map((filter) => (
                   <Button
                     key={filter.id}
@@ -103,7 +102,7 @@ export function Projects() {
                     aria-pressed={active === filter.id}
                     onClick={() => setActive(filter.id)}
                   >
-                    {filter.label}
+                    {t(filter.label)}
                   </Button>
                 ))}
               </div>
@@ -114,22 +113,22 @@ export function Projects() {
                   <WorkCard
                     image={project.image}
                     imageAlt={project.imageAlt}
-                    kind={project.kind}
-                    badge={project.badge}
+                    kind={t(project.kind)}
+                    badge={t(project.badge)}
                     title={project.title}
-                    text={project.text}
+                    text={t(project.text)}
                     href={project.href}
-                    linkLabel="View case →"
+                    linkLabel={t("proj.viewCase")}
                   />
                 </li>
               ))}
             </ul>
             <div className="flex flex-col items-start gap-3">
               <p className="text-caption uppercase text-ink-muted">
-                Full UX process: persona → competitors → user flow → UI
+                {t("proj.stickyLabel")}: {t("proj.stickyText")}
               </p>
               <Button href={behanceUrl} external>
-                All projects →
+                {t("proj.all")}
               </Button>
             </div>
           </div>

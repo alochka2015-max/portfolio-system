@@ -5,9 +5,11 @@ import { useFormStatus } from "react-dom";
 
 import { submitContact } from "@/app/actions/contact";
 import { Field } from "@/components/Field/Field";
+import { useLang } from "@/lib/i18n";
 import {
   contactEmail,
   emptyValues,
+  errorTexts,
   fieldIds,
   initialState,
   messageLimit,
@@ -35,6 +37,7 @@ async function send(previous: FormState, data: FormData): Promise<FormState> {
 }
 
 function SendButton() {
+  const { t } = useLang();
   const { pending } = useFormStatus();
   return (
     <button
@@ -42,16 +45,23 @@ function SendButton() {
       disabled={pending}
       className="inline-flex w-full items-center justify-center rounded-control bg-accent px-6 py-3 text-button text-canvas transition-colors hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink enabled:cursor-pointer disabled:cursor-not-allowed disabled:bg-surface disabled:text-ink-muted lg:w-auto"
     >
-      {pending ? "Sending…" : "Send message"}
+      {pending ? t("f.sending") : t("f.send")}
     </button>
   );
 }
 
 export function ContactForm() {
+  const { t } = useLang();
   const [state, action] = useActionState(send, initialState);
   const summaryRef = useRef<HTMLDivElement>(null);
   const { values, errors } = state;
   const invalid = order.filter((name) => errors[name]);
+  // The server sends English error texts: show them in the chosen language.
+  const errorText = (message?: string) => {
+    if (!message) return message;
+    const key = Object.entries(errorTexts).find(([, text]) => text === message)?.[0];
+    return key ? t(`err.${key}`, messageLimit) : message;
+  };
 
   // After a failed check the focus moves to the error summary.
   useEffect(() => {
@@ -64,12 +74,12 @@ export function ContactForm() {
       <div role="status" className="flex flex-col gap-4">
         {state.status === "success" && (
           <p className="text-lead">
-            Thank you, I got your message. I&apos;ll reply to your email within one business day.
+            {t("f.ok")}
           </p>
         )}
         {state.status === "failed" && (
           <p className="rounded-card border border-danger p-4 text-danger">
-            Message not sent. Try again or write to me at{" "}
+            {t("f.fail")}{" "}
             <a href={`mailto:${contactEmail}`} className="underline">
               {contactEmail}
             </a>
@@ -85,7 +95,7 @@ export function ContactForm() {
               tabIndex={-1}
               className="flex flex-col gap-3 rounded-card border border-danger p-4 text-danger focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
             >
-              <h3 className="text-button uppercase">Check the form</h3>
+              <h3 className="text-button uppercase">{t("f.check")}</h3>
               <ul className="flex flex-col gap-2">
                 {invalid.map((name) => (
                   <li key={name}>
@@ -97,7 +107,7 @@ export function ContactForm() {
                         document.getElementById(fieldIds[name])?.focus();
                       }}
                     >
-                      {errors[name]}
+                      {errorText(errors[name])}
                     </a>
                   </li>
                 ))}
@@ -109,29 +119,32 @@ export function ContactForm() {
             <Field
               id={fieldIds.name}
               name="name"
-              label="Name"
+              label={t("f.name")}
               autoComplete="name"
               defaultValue={values.name}
-              error={errors.name}
+              error={errorText(errors.name)}
+              errorPrefix={t("f.errPrefix")}
             />
             <Field
               id={fieldIds.email}
               name="email"
               type="email"
-              label="Your email"
+              label={t("f.email")}
               autoComplete="email"
               defaultValue={values.email}
-              error={errors.email}
+              error={errorText(errors.email)}
+              errorPrefix={t("f.errPrefix")}
             />
             <Field
               id={fieldIds.message}
               name="message"
-              label="Message"
+              label={t("f.message")}
               multiline
               autoComplete="off"
-              hint={`Up to ${messageLimit} characters`}
+              hint={t("f.hint", messageLimit)}
               defaultValue={values.message}
-              error={errors.message}
+              error={errorText(errors.message)}
+              errorPrefix={t("f.errPrefix")}
             />
 
             {/* Trap for bots: hidden from the screen, the keyboard and screen readers. */}
@@ -142,7 +155,7 @@ export function ContactForm() {
 
             <div className="flex flex-col items-start gap-3 max-lg:items-stretch">
               <SendButton />
-              <p className="text-caption text-ink-muted">I reply within one business day</p>
+              <p className="text-caption text-ink-muted">{t("f.reply")}</p>
             </div>
           </form>
         </>

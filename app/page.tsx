@@ -1,18 +1,10 @@
-import { Navigation } from "@/components/Navigation/Navigation";
 import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/sections/Footer";
 import { Hero } from "@/components/sections/Hero";
 import { Projects } from "@/components/sections/Projects";
+import { SiteMenu } from "@/components/sections/SiteMenu";
 import { Skills } from "@/components/sections/Skills";
-
-// Pages from the plan do not exist yet, so the menu points to anchors.
-const menu = [
-  { label: "Home", href: "#home" },
-  { label: "Projects", href: "#projects" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
-];
 
 export default function Home() {
   return (
@@ -21,7 +13,7 @@ export default function Home() {
       <header className="max-lg:sticky max-lg:top-0 max-lg:z-30 max-lg:-mx-4 max-lg:-mt-4 max-lg:bg-canvas max-lg:px-4 max-lg:py-3 md:max-lg:-mx-8 md:max-lg:-mt-8 md:max-lg:px-8 lg:relative lg:z-10 lg:-ml-4 lg:pt-8">
         <div className="lg:sticky lg:top-8 lg:w-tab-active lg:pt-8">
           <div className="lg:pt-8">
-            <Navigation items={menu} currentHref="#home" variant="tabs" name="Alla Kulykova" />
+            <SiteMenu />
           </div>
         </div>
       </header>

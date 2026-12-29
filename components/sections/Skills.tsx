@@ -1,29 +1,25 @@
+"use client";
+
 import { Sheet } from "@/components/Sheet/Sheet";
+import { useLang } from "@/lib/i18n";
 
 import { Note } from "./Note";
 
-const skills = [
-  "UX/UI Design",
-  "User scenarios",
-  "Interface structure",
-  "Visual hierarchy",
-  "Composition",
-  "Typography",
-  "Adaptive design",
-];
+const skills = ["skill.1", "skill.2", "skill.3", "skill.4", "skill.5", "skill.6", "skill.7"];
 
 // Check marks take the accent colors in the order of the Figma frame.
 const checkColors: Record<number, string> = { 0: "bg-accent", 4: "bg-highlight" };
 
 const tools = [
-  { name: "Figma", note: "Design & prototyping", sticker: "lg:-rotate-6 lg:bg-accent lg:text-canvas" },
-  { name: "AI tools", note: "Ideas & speed", sticker: "lg:rotate-6 lg:-ml-4 lg:mt-8 lg:bg-highlight lg:text-ink" },
+  { name: "Figma", note: "skills.figmaSub", sticker: "lg:-rotate-6 lg:bg-accent lg:text-canvas" },
+  { name: "AI tools", note: "skills.aiSub", sticker: "lg:rotate-6 lg:-ml-4 lg:mt-8 lg:bg-highlight lg:text-ink" },
 ];
 
 /**
  * Below `lg` the tools are a plain list. From `lg` each of them becomes a round sticker.
  */
 export function Skills() {
+  const { t } = useLang();
   return (
     <section id="skills" aria-labelledby="skills-title">
       <Sheet>
@@ -32,19 +28,19 @@ export function Skills() {
             <div className="flex flex-col items-start gap-6 lg:flex-row lg:justify-between">
               <div className="flex flex-col items-start gap-6">
                 <p className="rounded-control border border-ink px-4 py-2 text-caption uppercase">
-                  04 Skills &amp; tools
+                  04 {t("skills.eyebrow")}
                 </p>
                 <h2 id="skills-title" className="font-display text-heading uppercase">
-                  What I bring
+                  {t("skills.title")}
                 </h2>
               </div>
-              <Note title="Always learning" className="max-lg:hidden lg:mt-4 lg:w-1/3">
-                Every project in this portfolio is a step in learning UX/UI — from structure to final screens.
+              <Note title={t("skills.noteLabel")} className="max-lg:hidden lg:mt-4 lg:w-1/3">
+                {t("skills.noteText")}
               </Note>
             </div>
             <div className="flex flex-col gap-8 xl:grid xl:grid-cols-2">
               <div className="flex flex-col gap-4">
-                <h3 className="text-caption uppercase text-ink-muted">Skills</h3>
+                <h3 className="text-caption uppercase text-ink-muted">{t("skills.skills")}</h3>
                 <ul className="flex flex-col">
                   {skills.map((skill, index) => (
                     <li
@@ -59,13 +55,13 @@ export function Skills() {
                           <path d="M2 6.5 5 9l5-6" />
                         </svg>
                       </span>
-                      {skill}
+                      {t(skill)}
                     </li>
                   ))}
                 </ul>
               </div>
               <div className="flex flex-col gap-4">
-                <h3 className="text-caption uppercase text-ink-muted">Tools</h3>
+                <h3 className="text-caption uppercase text-ink-muted">{t("skills.tools")}</h3>
                 <ul className="flex flex-col gap-3 lg:flex-row lg:items-center lg:gap-0">
                   {tools.map((tool) => (
                     <li
@@ -77,7 +73,7 @@ export function Skills() {
                         className="absolute inset-2 hidden rounded-control border-2 border-dashed border-current lg:block"
                       />
                       <span className="relative font-display text-lead uppercase">{tool.name}</span>
-                      <span className="relative text-caption uppercase text-ink-muted lg:text-current">{tool.note}</span>
+                      <span className="relative text-caption uppercase text-ink-muted lg:text-current">{t(tool.note)}</span>
                     </li>
                   ))}
                 </ul>

@@ -10,10 +10,12 @@ type CertificateCardProps = {
   alt: string;
   /** Course, program and date under the scan. */
   caption: string;
+  /** Text of the link under the caption. */
+  linkLabel?: string;
 };
 
 /** Card with the scan of a certificate. The link opens the full scan in a new tab. */
-export function CertificateCard({ src, width, height, alt, caption }: CertificateCardProps) {
+export function CertificateCard({ src, width, height, alt, caption, linkLabel = "View certificate" }: CertificateCardProps) {
   return (
     <article className="flex flex-col gap-3 rounded-card border border-ink-muted/30 bg-surface p-4">
       <Image
@@ -31,7 +33,7 @@ export function CertificateCard({ src, width, height, alt, caption }: Certificat
         rel="noopener noreferrer"
         className="self-start rounded-control text-button uppercase text-ink underline underline-offset-4 transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
       >
-        View certificate
+        {linkLabel}
       </a>
     </article>
   );

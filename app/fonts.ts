@@ -15,6 +15,8 @@ export const oswald = localFont({
   src: "./fonts/Oswald-Cyrillic.woff2",
   weight: "200 700",
   variable: "--font-oswald",
+  // Oswald is taller and wider than Bebas Neue: shrink it to Bebas' cap height.
+  declarations: [{ prop: "size-adjust", value: "84%" }],
 });
 
 // Text and UI: Manrope, Latin and Cyrillic.
