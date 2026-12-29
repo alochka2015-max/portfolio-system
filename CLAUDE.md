@@ -100,7 +100,7 @@
 
 ### LanguageSwitcher
 - Шлях: `components/LanguageSwitcher/LanguageSwitcher.tsx`
-- Стани: default, active (`current`: `en`, `ua`, `es`), hover, focus. Перекладів поки немає.
+- Стани: default, active (`current`: `en`, `ua`, `es`), hover, focus. Мову зберігає сторінка: `onChange` повертає вибрану.
 - Коли: перемикач мови, один раз на сторінці, на першому аркуші.
 
 ### Navigation
