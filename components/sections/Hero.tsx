@@ -7,8 +7,6 @@ import { Pill } from "@/components/Pill/Pill";
 import { Sheet } from "@/components/Sheet/Sheet";
 import { Stamp } from "@/components/Stamp/Stamp";
 
-import { behanceUrl } from "./links";
-
 export function Hero() {
   // From `xl` the hero is one screen high and its parts are placed on the sheet
   // in the same proportions as in the Figma frame. The negative margin cancels
@@ -46,7 +44,7 @@ export function Hero() {
             </p>
             <div className="flex flex-col gap-3 self-stretch md:flex-row md:flex-wrap">
               <Button href="mailto:alochka2015@gmail.com">Email me</Button>
-              <Button variant="secondary" href={behanceUrl} external>
+              <Button variant="secondary" href="#projects">
                 Projects
               </Button>
             </div>

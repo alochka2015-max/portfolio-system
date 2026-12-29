@@ -3,14 +3,13 @@ import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/sections/Footer";
 import { Hero } from "@/components/sections/Hero";
-import { behanceUrl } from "@/components/sections/links";
+import { Projects } from "@/components/sections/Projects";
 import { Skills } from "@/components/sections/Skills";
 
 // Pages from the plan do not exist yet, so the menu points to anchors.
-// There is no projects block on the home page, so Projects leads to Behance.
 const menu = [
   { label: "Home", href: "#home" },
-  { label: "Projects", href: behanceUrl, external: true },
+  { label: "Projects", href: "#projects" },
   { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
 ];
@@ -30,6 +29,7 @@ export default function Home() {
         <main className="flex flex-col gap-section">
           <Hero />
           <About />
+          <Projects />
           <Skills />
           <Contact />
         </main>
