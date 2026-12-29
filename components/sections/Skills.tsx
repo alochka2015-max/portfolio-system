@@ -23,7 +23,7 @@ export function Skills() {
   return (
     <section id="skills" data-intro-group="skills" aria-labelledby="skills-title">
       <Sheet>
-        <div className="py-8 pr-4 pl-8">
+        <div className="py-8 pr-4 pl-8 lg:pr-8">
           <div className="flex flex-col gap-8 pl-3">
             <div className="flex flex-col items-start gap-6 lg:flex-row lg:justify-between">
               <div className="flex flex-col items-start gap-6">

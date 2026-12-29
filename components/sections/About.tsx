@@ -10,7 +10,7 @@ export function About() {
   return (
     <section id="about" data-intro-group="about" aria-labelledby="about-title">
       <Sheet>
-        <div className="py-8 pr-4 pl-8">
+        <div className="py-8 pr-4 pl-8 lg:pr-8">
           <div className="flex flex-col gap-8 pl-3 lg:grid lg:grid-cols-2 lg:items-center">
             <div className="flex flex-col items-start gap-6">
               <p data-intro="about-1" className="rounded-control border border-ink px-4 py-2 text-caption uppercase">
