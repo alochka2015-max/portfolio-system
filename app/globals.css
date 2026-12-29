@@ -115,3 +115,11 @@ html.intro-boot [data-intro],
 .intro-pending {
   opacity: 0;
 }
+
+/* A row that scrolls sideways without a visible scrollbar (the project gallery). */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

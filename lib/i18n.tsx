@@ -157,6 +157,8 @@ const D: Record<string, [string, string, string]> = {
   'filter.web2': ['Web', 'Веб', 'Web'],
   'filter.mobile2': ['Mobile', 'Мобільні', 'Móvil'],
   'filter.ux2': ['UX research', 'UX-ресерч', 'UX'],
+  'proj.prev': ['Previous project', 'Попередній проєкт', 'Proyecto anterior'],
+  'proj.next': ['Next project', 'Наступний проєкт', 'Proyecto siguiente'],
   'filter.group': ['Filter projects', 'Фільтр проєктів', 'Filtrar proyectos'],
   'contact.write': ['Write to me', 'Напишіть мені', 'Escríbeme'],
   'f.name': ['Name', 'Ім’я', 'Nombre'],

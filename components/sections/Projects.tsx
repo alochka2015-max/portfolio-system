@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/Button/Button";
 import { Sheet } from "@/components/Sheet/Sheet";
@@ -79,7 +79,20 @@ const projects = [
 export function Projects() {
   const { t } = useLang();
   const [active, setActive] = useState<Filter>("all");
+  const row = useRef<HTMLUListElement>(null);
   const shown = projects.filter((project) => active === "all" || project.tags.includes(active));
+
+  // A new filter starts the gallery from its first card.
+  useEffect(() => {
+    row.current?.scrollTo({ left: 0 });
+  }, [active]);
+
+  // One step is one card with its gap.
+  const step = (direction: 1 | -1) => {
+    const card = row.current?.firstElementChild as HTMLElement | undefined;
+    if (!row.current || !card) return;
+    row.current.scrollBy({ left: direction * (card.offsetWidth + 24), behavior: "smooth" });
+  };
 
   return (
     <section id="projects" data-intro-group="projects" aria-labelledby="projects-title">
@@ -107,9 +120,12 @@ export function Projects() {
                 ))}
               </div>
             </div>
-            <ul className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+            <ul
+              ref={row}
+              className="flex snap-x snap-mandatory gap-6 overflow-x-auto py-4 scrollbar-none"
+            >
               {shown.map((project, index) => (
-                <li key={project.title} data-intro={`projects-${[0, 2, 3, 4, 1][index]}`} className="lg:odd:rotate-1 lg:even:-rotate-1">
+                <li key={project.title} data-intro={`projects-${[0, 2, 3, 4, 1][index]}`} className="w-4/5 shrink-0 snap-start md:w-2/5 xl:w-1/3 lg:odd:rotate-1 lg:even:-rotate-1">
                   <WorkCard
                     image={project.image}
                     imageAlt={project.imageAlt}
@@ -123,6 +139,17 @@ export function Projects() {
                 </li>
               ))}
             </ul>
+            <div className="flex items-center justify-between gap-4">
+              <p className="text-caption uppercase text-ink-muted">{t("proj.swipe")}</p>
+              <div className="flex gap-3">
+                <Button variant="secondary" aria-label={t("proj.prev")} onClick={() => step(-1)}>
+                  ←
+                </Button>
+                <Button variant="secondary" aria-label={t("proj.next")} onClick={() => step(1)}>
+                  →
+                </Button>
+              </div>
+            </div>
             <div data-intro="projects-2" className="flex flex-col items-start gap-3">
               <p className="text-caption uppercase text-ink-muted">
                 {t("proj.stickyLabel")}: {t("proj.stickyText")}
