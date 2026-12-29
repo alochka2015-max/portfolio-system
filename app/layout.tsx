@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${bebas.variable} ${oswald.variable} ${manrope.variable} ${manropeCyrillic.variable}`}>
-      <body className="bg-canvas font-sans text-body text-ink">{children}</body>
+      <body className="bg-backdrop font-sans text-body text-ink">{children}</body>
     </html>
   );
 }

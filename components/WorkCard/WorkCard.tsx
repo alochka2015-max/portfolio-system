@@ -36,7 +36,7 @@ export function WorkCard({
   return (
     <a
       href={href}
-      className="flex flex-col gap-4 rounded-card border border-line bg-surface p-4 text-ink transition-colors hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+      className="flex flex-col gap-4 rounded-card border border-ink-muted/30 bg-surface p-4 text-ink transition-colors hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
     >
       <div className="relative aspect-cover overflow-hidden rounded-card">
         <Image src={image} alt={imageAlt} fill className="object-cover" />

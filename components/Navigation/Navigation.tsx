@@ -38,7 +38,7 @@ const link =
 const tabColors = [
   "lg:bg-accent lg:text-canvas",
   "lg:bg-highlight lg:text-ink",
-  "lg:bg-line lg:text-ink",
+  "lg:bg-surface lg:text-ink",
   "lg:bg-ink lg:text-canvas",
 ];
 
@@ -145,7 +145,7 @@ export function Navigation({
       </div>
       <ul
         id={listId}
-        className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full z-10 flex-col gap-2 border-line bg-canvas ${list}`}
+        className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full z-10 flex-col gap-2 border-ink-muted/30 bg-canvas ${list}`}
       >
         {items.map((item, index) => {
           const current = !item.external && item.href === activeHref;

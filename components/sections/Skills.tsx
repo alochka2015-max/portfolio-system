@@ -49,7 +49,7 @@ export function Skills() {
                   {skills.map((skill, index) => (
                     <li
                       key={skill}
-                      className="flex items-center gap-3 border-b border-dashed border-line py-2 font-display text-lead uppercase lg:text-heading"
+                      className="flex items-center gap-3 border-b border-dashed border-ink-muted/30 py-2 font-display text-lead uppercase lg:text-heading"
                     >
                       <span
                         aria-hidden="true"

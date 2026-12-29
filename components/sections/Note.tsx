@@ -10,7 +10,7 @@ type NoteProps = {
 export function Note({ title, children, className }: NoteProps) {
   return (
     <aside
-      className={`relative rotate-2 rounded-card border border-line bg-surface p-4${className ? ` ${className}` : ""}`}
+      className={`relative rotate-2 rounded-card border border-ink-muted/30 bg-surface p-4${className ? ` ${className}` : ""}`}
     >
       <span
         aria-hidden="true"

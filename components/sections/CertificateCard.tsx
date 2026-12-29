@@ -15,14 +15,14 @@ type CertificateCardProps = {
 /** Card with the scan of a certificate. The link opens the full scan in a new tab. */
 export function CertificateCard({ src, width, height, alt, caption }: CertificateCardProps) {
   return (
-    <article className="flex flex-col gap-3 rounded-card border border-line bg-surface p-4">
+    <article className="flex flex-col gap-3 rounded-card border border-ink-muted/30 bg-surface p-4">
       <Image
         src={src}
         width={width}
         height={height}
         alt={alt}
         sizes="(min-width: 1024px) 40vw, 90vw"
-        className="aspect-cover w-full rounded-card border border-line object-cover"
+        className="aspect-cover w-full rounded-card border border-ink-muted/30 object-cover"
       />
       <p className="text-caption uppercase text-ink-muted">{caption}</p>
       <a
