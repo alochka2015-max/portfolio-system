@@ -82,19 +82,19 @@ export function Projects() {
   const shown = projects.filter((project) => active === "all" || project.tags.includes(active));
 
   return (
-    <section id="projects" aria-labelledby="projects-title">
+    <section id="projects" data-intro-group="projects" aria-labelledby="projects-title">
       <Sheet>
         <div className="py-8 pr-4 pl-8">
           <div className="flex flex-col gap-8 pl-3">
             <div className="flex flex-col items-start gap-6">
-              <p className="rounded-control border border-ink px-4 py-2 text-caption uppercase">
+              <p data-intro="projects-1" className="rounded-control border border-ink px-4 py-2 text-caption uppercase">
                 03 {t("proj.eyebrow")}
               </p>
-              <h2 id="projects-title" className="font-display text-heading uppercase">
+              <h2 data-intro="projects-0" id="projects-title" className="font-display text-heading uppercase">
                 {t("proj.title")} ({projects.length})
               </h2>
-              <p className="text-lead">{t("proj.lead")}</p>
-              <div role="group" aria-label={t("filter.group")} className="flex flex-wrap gap-3">
+              <p data-intro="projects-3" className="text-lead">{t("proj.lead")}</p>
+              <div data-intro="projects-2" role="group" aria-label={t("filter.group")} className="flex flex-wrap gap-3">
                 {filters.map((filter) => (
                   <Button
                     key={filter.id}
@@ -108,8 +108,8 @@ export function Projects() {
               </div>
             </div>
             <ul className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-              {shown.map((project) => (
-                <li key={project.title} className="lg:odd:rotate-1 lg:even:-rotate-1">
+              {shown.map((project, index) => (
+                <li key={project.title} data-intro={`projects-${[0, 2, 3, 4, 1][index]}`} className="lg:odd:rotate-1 lg:even:-rotate-1">
                   <WorkCard
                     image={project.image}
                     imageAlt={project.imageAlt}
@@ -123,7 +123,7 @@ export function Projects() {
                 </li>
               ))}
             </ul>
-            <div className="flex flex-col items-start gap-3">
+            <div data-intro="projects-2" className="flex flex-col items-start gap-3">
               <p className="text-caption uppercase text-ink-muted">
                 {t("proj.stickyLabel")}: {t("proj.stickyText")}
               </p>

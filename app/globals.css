@@ -109,3 +109,9 @@
 @utility writing-vertical {
   writing-mode: vertical-rl;
 }
+
+/* Parts of the intro animation wait hidden until their cursor reaches them. */
+html.intro-boot [data-intro],
+.intro-pending {
+  opacity: 0;
+}

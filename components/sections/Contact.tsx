@@ -18,17 +18,17 @@ const contacts = [
 export function Contact() {
   const { t } = useLang();
   return (
-    <section id="contact" aria-labelledby="contact-title">
+    <section id="contact" data-intro-group="contact" aria-labelledby="contact-title">
       <Sheet>
         <div className="p-8">
           <div className="flex flex-col gap-8 px-3 lg:grid lg:grid-cols-2 lg:items-start">
             <div className="flex flex-col items-start gap-6">
-              <p className="rounded-control border border-ink px-4 py-2 text-caption uppercase">05 {t("contact.eyebrow")}</p>
-              <h2 id="contact-title" className="font-display text-heading uppercase">
+              <p data-intro="contact-1" className="rounded-control border border-ink px-4 py-2 text-caption uppercase">05 {t("contact.eyebrow")}</p>
+              <h2 data-intro="contact-0" id="contact-title" className="font-display text-heading uppercase">
                 {t("contact.write")}
               </h2>
-              <p>{t("contact.text")}</p>
-              <div className="flex flex-wrap gap-3">
+              <p data-intro="contact-3">{t("contact.text")}</p>
+              <div data-intro="contact-4" className="flex flex-wrap gap-3">
                 <Button href="/cv/Alla_Kulykova_UIUX_CV.pdf" external>
                   {t("contact.cvEn")}
                 </Button>
@@ -36,7 +36,7 @@ export function Contact() {
                   {t("contact.cvEs")}
                 </Button>
               </div>
-              <div className="relative w-full -rotate-1 rounded-card border border-ink-muted/30 bg-surface p-4">
+              <div data-intro="contact-2" className="relative w-full -rotate-1 rounded-card border border-ink-muted/30 bg-surface p-4">
                 <p className="text-caption uppercase text-ink-muted">{t("card.postmark").replace("\n", " · ")}</p>
                 <p className="pt-2 text-caption uppercase">{t("card.to")}</p>
                 <h3 className="pt-3 font-display text-heading uppercase">{t("card.hello")}</h3>
@@ -56,7 +56,9 @@ export function Contact() {
                 </ul>
               </div>
             </div>
-            <ContactForm />
+            <div data-intro="contact-0">
+              <ContactForm />
+            </div>
           </div>
         </div>
       </Sheet>

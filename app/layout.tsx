@@ -10,7 +10,16 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${bebas.variable} ${oswald.variable} ${manrope.variable} ${manropeCyrillic.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${bebas.variable} ${oswald.variable} ${manrope.variable} ${manropeCyrillic.variable}`}>
+      <head>
+        {/* Hides the parts of the intro animation until it starts. Shows them anyway after 5 seconds. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "document.documentElement.classList.add('intro-boot');setTimeout(function(){document.documentElement.classList.remove('intro-boot')},5000)",
+          }}
+        />
+      </head>
       <body className="bg-backdrop font-sans text-body text-ink"><LangProvider>{children}</LangProvider></body>
     </html>
   );

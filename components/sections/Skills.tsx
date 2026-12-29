@@ -21,16 +21,16 @@ const tools = [
 export function Skills() {
   const { t } = useLang();
   return (
-    <section id="skills" aria-labelledby="skills-title">
+    <section id="skills" data-intro-group="skills" aria-labelledby="skills-title">
       <Sheet>
         <div className="py-8 pr-4 pl-8">
           <div className="flex flex-col gap-8 pl-3">
             <div className="flex flex-col items-start gap-6 lg:flex-row lg:justify-between">
               <div className="flex flex-col items-start gap-6">
-                <p className="rounded-control border border-ink px-4 py-2 text-caption uppercase">
+                <p data-intro="skills-1" className="rounded-control border border-ink px-4 py-2 text-caption uppercase">
                   04 {t("skills.eyebrow")}
                 </p>
-                <h2 id="skills-title" className="font-display text-heading uppercase">
+                <h2 data-intro="skills-0" id="skills-title" className="font-display text-heading uppercase">
                   {t("skills.title")}
                 </h2>
               </div>
@@ -39,7 +39,7 @@ export function Skills() {
               </Note>
             </div>
             <div className="flex flex-col gap-8 xl:grid xl:grid-cols-2">
-              <div className="flex flex-col gap-4">
+              <div data-intro="skills-3" className="flex flex-col gap-4">
                 <h3 className="text-caption uppercase text-ink-muted">{t("skills.skills")}</h3>
                 <ul className="flex flex-col">
                   {skills.map((skill, index) => (
@@ -60,7 +60,7 @@ export function Skills() {
                   ))}
                 </ul>
               </div>
-              <div className="flex flex-col gap-4">
+              <div data-intro="skills-2" className="flex flex-col gap-4">
                 <h3 className="text-caption uppercase text-ink-muted">{t("skills.tools")}</h3>
                 <ul className="flex flex-col gap-3 lg:flex-row lg:items-center lg:gap-0">
                   {tools.map((tool) => (

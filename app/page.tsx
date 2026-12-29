@@ -2,6 +2,7 @@ import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/sections/Footer";
 import { Hero } from "@/components/sections/Hero";
+import { Intro } from "@/components/sections/Intro";
 import { Projects } from "@/components/sections/Projects";
 import { SiteMenu } from "@/components/sections/SiteMenu";
 import { Skills } from "@/components/sections/Skills";
@@ -17,6 +18,7 @@ export default function Home() {
           </div>
         </div>
       </header>
+      <Intro />
       <div className="flex min-w-0 flex-1 flex-col gap-section">
         <main className="flex flex-col gap-section">
           <Hero />
