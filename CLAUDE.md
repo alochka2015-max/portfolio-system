@@ -21,7 +21,6 @@
 Значення живуть лише в блоці `@theme` у `app/globals.css`. Решта коду бере їх за іменами. Стандартні палітра, шкала тексту й радіуси Tailwind скинуті.
 
 ### Кольори
-
 Кольорових токенів 8, більше восьми не додавати.
 
 | Токен | Роль |
@@ -36,13 +35,11 @@
 | `danger` | помилка |
 
 ### Шрифти
-
 - `font-display`: Bebas Neue, для кирилиці Oswald.
 - `font-sans`: Manrope.
 - Файли лежать у `app/fonts`.
 
 ### Розміри тексту
-
 Висота рядка, трекінг і жирність задані разом із розміром у `@theme`.
 
 - `text-caption` (12px): підписи, плашки.
@@ -53,21 +50,17 @@
 - `text-display` (220px): великий заголовок hero.
 
 ### Радіуси
-
 - `rounded-control`: кнопки, поля, плашки, печатка.
 - `rounded-card`: картки, аркуш, вкладки.
 
 ### Пропорції
-
 - `aspect-portrait` (1 / 1): фото.
 - `aspect-cover` (3 / 2): обкладинка картки.
 
 ### Відступи
-
 П'ять кроків: 8, 12, 16, 24, 32 px, тобто числа 2, 3, 4, 6, 8 в класах (`p-2`, `gap-4`).
 
 ### Розкладка
-
 - `max-w-page` (`--container-page`, 1440px): найбільша ширина сторінки.
 - `gap-section` (`--spacing-section`): відстань між секціями, тільки на рівні сторінки. 32px, від `md` 64px, від `lg` 96px, від `xl` 140px. Лежить в окремому блоці `@theme` без `inline`, значення для ширин у `@layer theme` поруч.
 - `w-tab` (96px), `w-tab-active` (124px), `h-tab-height` (118px): вкладки блокнота.
@@ -94,49 +87,41 @@
 Кожен компонент дизайн-системи лежить у `components/<Назва>/`: код `.tsx`, історія `.stories.tsx`, документація `.mdx`.
 
 ### Button
-
 - Шлях: `components/Button/Button.tsx`
 - Стани: `primary`, `secondary`, hover, focus, disabled (`aria-disabled` і пояснення `disabledReason`). З `href` стає посиланням, з `external` відкривається в новій вкладці.
 - Коли: дія на екрані. Одна `primary` на екран, `secondary` для другорядної дії.
 
 ### Field
-
 - Шлях: `components/Field/Field.tsx`
 - Стани: default, focus, error (межа й текст `danger`, іконка, `aria-invalid`, `aria-describedby`, приховане «Error:»); мітка над полем, підказка під ним замінюється помилкою; `multiline` для повідомлення без обрізання тексту; `autoComplete`, власний `id`.
 - Коли: поле форми заявки.
 
 ### LanguageSwitcher
-
 - Шлях: `components/LanguageSwitcher/LanguageSwitcher.tsx`
 - Стани: default, active (`current`: `en`, `ua`, `es`), hover, focus. Перекладів поки немає.
 - Коли: перемикач мови, один раз на сторінці, на першому аркуші.
 
 ### Navigation
-
 - Шлях: `components/Navigation/Navigation.tsx`
 - Стани: варіанти `bar` і `tabs`; default, hover, focus, active (`aria-current="page"`); на вузькому екрані (`tabs` нижче 1024, `bar` нижче 768) ім'я та меню відкрите або закрите (кнопка «Menu», Escape). Пункт із `external` відкривається в новій вкладці. Для якорів активний пункт змінюється під час прокручування.
 - Коли: одна головна навігація на сторінці. Сторінки кейсів у меню не додаються.
 
 ### Pill
-
 - Шлях: `components/Pill/Pill.tsx`
 - Стани: один вигляд, не інтерактивний.
 - Коли: один акцентний підпис на екрані, наприклад роль.
 
 ### Sheet
-
 - Шлях: `components/Sheet/Sheet.tsx`
 - Стани: один вигляд, на вузькому екрані менше кілець спіралі.
 - Коли: основа великих секцій сторінки.
 
 ### Stamp
-
 - Шлях: `components/Stamp/Stamp.tsx`
 - Стани: один вигляд, не інтерактивний; нижче 1024px менша.
 - Коли: короткий статус (3–5 слів), не більше однієї на екран.
 
 ### WorkCard
-
 - Шлях: `components/WorkCard/WorkCard.tsx`
 - Стани: default, hover, focus. Уся картка є одним посиланням.
 - Коли: проєкт у списку на головній і на сторінці Projects.
