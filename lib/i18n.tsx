@@ -218,6 +218,12 @@ export function LangProvider({ children }: { children: ReactNode }) {
   const [lang, set] = useState<Lang>("en");
   useEffect(() => {
     set(detect());
+    // Cyrillic fonts load on demand. Fetch them now, so the first switch to UA does not flash a fallback font.
+    const root = getComputedStyle(document.documentElement);
+    for (const name of ["--font-oswald", "--font-manrope-cyrillic"]) {
+      const family = root.getPropertyValue(name).trim();
+      if (family) void document.fonts.load(`400 1em ${family}`, "Аа").catch(() => {});
+    }
   }, []);
   const setLang = useCallback((next: Lang) => {
     set(next);
