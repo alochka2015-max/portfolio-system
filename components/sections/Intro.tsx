@@ -38,7 +38,7 @@ async function play(agent: number, parts: HTMLElement[], delay: number) {
 
   const pointer = document.createElement("div");
   pointer.setAttribute("aria-hidden", "true");
-  pointer.className = `pointer-events-none fixed top-0 left-0 z-50 flex items-start gap-1`;
+  pointer.className = `pointer-events-none fixed top-0 left-0 z-50 flex items-start gap-2`;
   pointer.innerHTML =
     `<svg viewBox="0 0 16 16" class="size-4 text-ink" fill="currentColor"><path d="M2 1l11 5-4.5 1.5L7 12z"/></svg>` +
     `<span class="rounded-control px-3 py-2 text-caption uppercase ${cursor}">${name}</span>`;
