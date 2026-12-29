@@ -20,7 +20,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
       </head>
-      <body className="bg-backdrop font-sans text-body text-ink"><LangProvider>{children}</LangProvider></body>
+      <body className="bg-backdrop font-sans text-body text-pretty text-ink"><LangProvider>{children}</LangProvider></body>
     </html>
   );
 }

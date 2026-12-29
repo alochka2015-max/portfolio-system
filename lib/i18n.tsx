@@ -241,8 +241,10 @@ export function LangProvider({ children }: { children: ReactNode }) {
       lang,
       setLang,
       t: (key, n) => {
-        const text = D[key] ? D[key][IDX[lang]] : key;
-        return n === undefined ? text : text.replace("{n}", String(n));
+        const raw = D[key] ? D[key][IDX[lang]] : key;
+        const text = n === undefined ? raw : raw.replace("{n}", String(n));
+        // A non-breaking space joins the last two words, so the last line is never one lonely word.
+        return text.length > 30 ? text.replace(/ (\S+)$/, "\u00A0$1") : text;
       },
     }),
     [lang, setLang],

@@ -11,11 +11,11 @@ import { useEffect } from "react";
  */
 
 const agents = [
-  { name: "UI", cursor: "bg-highlight text-ink", frame: "border-highlight" },
-  { name: "Research", cursor: "bg-accent text-canvas", frame: "border-accent" },
-  { name: "Layout", cursor: "bg-surface text-ink border border-ink", frame: "border-ink-muted" },
-  { name: "Copy", cursor: "bg-ink-muted text-canvas", frame: "border-ink-muted" },
-  { name: "Prototype", cursor: "bg-ink text-canvas", frame: "border-ink" },
+  { name: "UI", cursor: "bg-highlight text-ink", frame: "border-highlight bg-highlight/10" },
+  { name: "Research", cursor: "bg-accent text-canvas", frame: "border-accent bg-accent/10" },
+  { name: "Layout", cursor: "bg-ink-muted text-canvas", frame: "border-ink-muted bg-ink-muted/10" },
+  { name: "Copy", cursor: "bg-ink-muted text-canvas", frame: "border-ink-muted bg-ink-muted/10" },
+  { name: "Prototype", cursor: "bg-ink text-canvas", frame: "border-ink bg-ink/10" },
 ];
 
 const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
@@ -31,6 +31,17 @@ function reveal(el: HTMLElement) {
   );
 }
 
+/** The box of the content itself: a paragraph gets its text, a row gets its children. */
+function contentBox(el: HTMLElement) {
+  const range = document.createRange();
+  range.selectNodeContents(el);
+  const box = range.getBoundingClientRect();
+  return box.width > 0 && box.height > 0 ? box : el.getBoundingClientRect();
+}
+
+const inView = (box: DOMRect) =>
+  box.bottom > 0 && box.top < window.innerHeight && box.right > 0 && box.left < window.innerWidth;
+
 async function play(agent: number, parts: HTMLElement[], delay: number) {
   await sleep(delay);
   const { name, cursor, frame } = agents[agent];
@@ -45,38 +56,62 @@ async function play(agent: number, parts: HTMLElement[], delay: number) {
   pointer.style.opacity = "0";
   layer.appendChild(pointer);
 
-  for (const part of parts) {
-    const box = part.getBoundingClientRect();
-    const x = Math.max(8, Math.min(window.innerWidth - 120, box.left + 8));
-    const y = Math.max(8, Math.min(window.innerHeight - 40, box.top + Math.min(box.height / 2, 40)));
-    const here = pointer.getBoundingClientRect();
-    const fromX = here.left || (agent % 2 ? window.innerWidth - 40 : 40);
-    const fromY = here.top || window.innerHeight / 2 + agent * 24;
+  let at = { x: agent % 2 ? window.innerWidth - 40 : 40, y: window.innerHeight / 2 + agent * 24 };
+  const fly = async (x: number, y: number, duration: number, easing = "ease-in-out") => {
     pointer.style.opacity = "1";
+    const lift = duration > 500 ? 60 : 0;
     await pointer.animate(
       [
-        { transform: `translate(${fromX}px, ${fromY}px)` },
-        { transform: `translate(${(fromX + x) / 2}px, ${fromY - 60}px)` },
+        { transform: `translate(${at.x}px, ${at.y}px)` },
+        { transform: `translate(${(at.x + x) / 2}px, ${Math.min(at.y, y) - lift}px)` },
         { transform: `translate(${x}px, ${y}px)` },
       ],
-      { duration: 800, easing: "ease-in-out", fill: "forwards" },
+      { duration, easing, fill: "forwards" },
     ).finished;
+    at = { x, y };
+  };
 
+  for (const part of parts) {
+    const box = contentBox(part);
+    // Off screen: nothing to draw, the part just appears.
+    if (!inView(box)) {
+      reveal(part);
+      continue;
+    }
+    const left = box.left - 4;
+    const top = box.top - 4;
+    const width = box.width + 8;
+    const height = box.height + 8;
+    await fly(left, top, 800);
+
+    // Marker-style selection: dashed, lightly tinted, with a dot in each corner and a size tag.
     const outline = document.createElement("div");
     outline.setAttribute("aria-hidden", "true");
-    outline.className = `pointer-events-none fixed z-40 rounded-card border-2 ${frame}`;
-    Object.assign(outline.style, {
-      left: `${box.left}px`,
-      top: `${box.top}px`,
-      width: `${box.width}px`,
-      height: `${box.height}px`,
-    });
+    outline.className = `pointer-events-none fixed z-40 border-2 border-dashed ${frame}`;
+    Object.assign(outline.style, { left: `${left}px`, top: `${top}px`, width: "0px", height: "0px" });
+    outline.innerHTML =
+      [
+        "left-0 top-0 -translate-x-1/2 -translate-y-1/2",
+        "right-0 top-0 translate-x-1/2 -translate-y-1/2",
+        "left-0 bottom-0 -translate-x-1/2 translate-y-1/2",
+        "right-0 bottom-0 translate-x-1/2 translate-y-1/2",
+      ]
+        .map((place) => `<i class="absolute size-2 rounded-control ${cursor.split(" ")[0]} ${place}"></i>`)
+        .join("") +
+      `<em class="absolute top-full right-0 mt-2 rounded-control px-2 py-2 text-caption not-italic whitespace-nowrap ${cursor}">${Math.round(box.width)} × ${Math.round(box.height)}</em>`;
     layer.appendChild(outline);
-    await outline.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250, fill: "forwards" }).finished;
+
+    // The cursor drags to the opposite corner and the frame grows behind it.
+    const grow = outline.animate([{ width: "0px", height: "0px" }, { width: `${width}px`, height: `${height}px` }], {
+      duration: 650,
+      easing: "ease-in-out",
+      fill: "forwards",
+    }).finished;
+    await Promise.all([fly(left + width, top + height, 650), grow]);
     reveal(part);
-    outline.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, delay: 300, fill: "forwards" }).finished.then(() =>
-      outline.remove(),
-    );
+    outline
+      .animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, delay: 380, fill: "forwards" })
+      .finished.then(() => outline.remove());
   }
 
   await pointer.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, delay: 300, fill: "forwards" }).finished;
