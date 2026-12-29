@@ -23,7 +23,7 @@ export function Hero() {
           <div data-intro="hero-1" className="flex justify-center xl:absolute xl:inset-x-0 xl:top-1/12 xl:z-20">
             <Pill>{t("hero.role")}</Pill>
           </div>
-          <h1 data-intro="hero-0" className={`px-8 text-center font-display text-heading uppercase lg:text-display xl:absolute xl:inset-x-0 xl:top-1/6 xl:whitespace-nowrap${lang === "ua" ? " xl:tracking-tighter" : ""}`}>
+          <h1 data-intro="hero-0" className={`px-8 text-center font-display text-heading uppercase lg:text-display xl:absolute xl:inset-x-0 xl:top-1/6 xl:whitespace-nowrap ${lang === "ua" ? "xl:tracking-tighter" : ""}`}>
             {t("name.1")} {t("name.2")}
           </h1>
           <div data-intro="hero-2" className="relative aspect-portrait w-full md:max-xl:w-3/4 md:max-xl:self-center xl:absolute xl:top-1/3 xl:left-1/2 xl:z-10 xl:h-3/4 xl:w-auto xl:-translate-x-1/2">
